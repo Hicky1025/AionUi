@@ -1416,5 +1416,41 @@
   "crossSessionMessageDesc": "에이전트가 다른 대화로 메시지를 보낼 수 있게 합니다. 끄면 입력창의 @@ 대화 멘션도 비활성화됩니다.",
   "crossSessionMessageDisabledBanner": "대화 간 메시지가 꺼져 있어 입력창의 @@ 대화 멘션을 사용할 수 없습니다.",
   "crossSessionMessageResume": "다시 켜기",
-  "crossSessionMessageUpdateFailed": "대화 간 메시지 설정 업데이트에 실패했습니다"
+  "crossSessionMessageUpdateFailed": "대화 간 메시지 설정 업데이트에 실패했습니다",
+  "generation": {
+    "title": "Generation settings",
+    "help": "Only explicitly set values are sent. Requires OpenAI Chat Completions and a server that supports these parameters. Applies to new or restarted chats. Model overrides take precedence over the chat thinking controls.",
+    "unset": "Not specified (no override)",
+    "on": "On",
+    "off": "Off",
+    "temperature": "Temperature",
+    "top_p": "Top P",
+    "top_k": "Top K",
+    "presence_penalty": "Presence penalty",
+    "effort": "Reasoning effort (choose a server-supported value)",
+    "enable_thinking": "Thinking mode",
+    "clear_thinking": "Clear previous thinking",
+    "location": "Thinking parameter format",
+    "template": "Additional chat template options (JSON object)",
+    "wire": {
+      "chat_template": "chat_template_kwargs.enable_thinking",
+      "top_level": "enable_thinking",
+      "thinking_object": "thinking.type"
+    },
+    "level": {
+      "none": "none",
+      "minimal": "minimal",
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "xhigh": "xhigh",
+      "max": "max"
+    },
+    "errors": {
+      "invalidNumber": "Check the numeric ranges. Top K must be a non-negative integer.",
+      "invalidJson": "Template options must be a valid JSON object.",
+      "duplicateKeys": "Use the dedicated controls for enable_thinking and clear_thinking.",
+      "tooLarge": "Template options must not exceed 16 KiB."
+    }
+  }
 }

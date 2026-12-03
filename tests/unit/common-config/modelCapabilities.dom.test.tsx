@@ -378,6 +378,85 @@ describe('model capability selectors', () => {
     cleanup();
   });
 
+  it('saves explicit zero and false generation settings without changing another model', async () => {
+    render(
+      <AddModelModal
+        data={provider({ model_settings: { other: { generation: { temperature: 0.7 } } } })}
+        model='gpt-4o'
+        modalProps={{ visible: true }}
+        modalCtrl={{ close: mocks.close }}
+        onSubmit={mocks.onSubmit}
+      />
+    );
+    fireEvent.change(screen.getByLabelText('settings.generation.temperature'), { target: { value: '0' } });
+    fireEvent.change(screen.getByLabelText('settings.generation.template'), {
+      target: { value: '{"preserve_thinking":false}' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'common.confirm' }));
+    expect(mocks.onSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({
+        model_settings: {
+          other: { generation: { temperature: 0.7 } },
+          'gpt-4o': {
+            openai_api_mode: 'chat_completions',
+            generation: { temperature: 0, chat_template_kwargs: { preserve_thinking: false } },
+          },
+        },
+      })
+    );
+  });
+
+  it('clearing a numeric setting removes it instead of sending zero', async () => {
+    render(
+      <AddModelModal
+        data={provider({ model_settings: { 'gpt-4o': { generation: { temperature: 0.7 } } } })}
+        model='gpt-4o'
+        modalProps={{ visible: true }}
+        modalCtrl={{ close: mocks.close }}
+        onSubmit={mocks.onSubmit}
+      />
+    );
+    const input = screen.getByLabelText('settings.generation.temperature');
+    fireEvent.change(input, { target: { value: '' } });
+    fireEvent.blur(input);
+    fireEvent.click(screen.getByRole('button', { name: 'common.confirm' }));
+    expect(mocks.onSubmit).toHaveBeenCalledWith(expect.objectContaining({ model_settings: {} }));
+  });
+
+  it('switching to Responses clears incompatible overrides and ignores hidden JSON errors', async () => {
+    render(
+      <AddModelModal
+        data={provider()}
+        model='gpt-4o'
+        modalProps={{ visible: true }}
+        modalCtrl={{ close: mocks.close }}
+        onSubmit={mocks.onSubmit}
+      />
+    );
+    fireEvent.change(screen.getByLabelText('settings.generation.template'), { target: { value: '[]' } });
+    fireEvent.change(screen.getByTestId('api-mode-select'), { target: { value: 'responses' } });
+    fireEvent.click(screen.getByRole('button', { name: 'common.confirm' }));
+    expect(mocks.onSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({ model_settings: { 'gpt-4o': { openai_api_mode: 'responses' } } })
+    );
+  });
+
+  it('does not submit malformed template JSON', async () => {
+    render(
+      <AddModelModal
+        data={provider()}
+        model='gpt-4o'
+        modalProps={{ visible: true }}
+        modalCtrl={{ close: mocks.close }}
+        onSubmit={mocks.onSubmit}
+      />
+    );
+    fireEvent.change(screen.getByLabelText('settings.generation.template'), { target: { value: '[]' } });
+    fireEvent.click(screen.getByRole('button', { name: 'common.confirm' }));
+    expect(mocks.onSubmit).not.toHaveBeenCalled();
+    expect(screen.getByText('settings.generation.errors.invalidJson')).toBeInTheDocument();
+  });
+
   it('uses dropdowns and preserves explicit values while editing a model', async () => {
     render(
       <AddModelModal

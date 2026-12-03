@@ -1415,5 +1415,41 @@
   "crossSessionMessageDesc": "允许 Agent 向你的其他会话发送消息。关闭后，输入框的 @@ 会话提及与投递能力同时停用。",
   "crossSessionMessageDisabledBanner": "跨会话消息已关闭，输入框的 @@ 会话提及不可用。",
   "crossSessionMessageResume": "重新开启",
-  "crossSessionMessageUpdateFailed": "跨会话消息设置更新失败"
+  "crossSessionMessageUpdateFailed": "跨会话消息设置更新失败",
+  "generation": {
+    "title": "Generation settings",
+    "help": "Only explicitly set values are sent. Requires OpenAI Chat Completions and a server that supports these parameters. Applies to new or restarted chats. Model overrides take precedence over the chat thinking controls.",
+    "unset": "Not specified (no override)",
+    "on": "On",
+    "off": "Off",
+    "temperature": "Temperature",
+    "top_p": "Top P",
+    "top_k": "Top K",
+    "presence_penalty": "Presence penalty",
+    "effort": "Reasoning effort (choose a server-supported value)",
+    "enable_thinking": "Thinking mode",
+    "clear_thinking": "Clear previous thinking",
+    "location": "Thinking parameter format",
+    "template": "Additional chat template options (JSON object)",
+    "wire": {
+      "chat_template": "chat_template_kwargs.enable_thinking",
+      "top_level": "enable_thinking",
+      "thinking_object": "thinking.type"
+    },
+    "level": {
+      "none": "none",
+      "minimal": "minimal",
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "xhigh": "xhigh",
+      "max": "max"
+    },
+    "errors": {
+      "invalidNumber": "Check the numeric ranges. Top K must be a non-negative integer.",
+      "invalidJson": "Template options must be a valid JSON object.",
+      "duplicateKeys": "Use the dedicated controls for enable_thinking and clear_thinking.",
+      "tooLarge": "Template options must not exceed 16 KiB."
+    }
+  }
 }

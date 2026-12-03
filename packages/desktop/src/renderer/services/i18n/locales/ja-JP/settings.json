@@ -1416,5 +1416,41 @@
   "crossSessionMessageDesc": "エージェントが他の会話にメッセージを送れるようにします。オフにすると入力欄の @@ 会話メンションも無効になります。",
   "crossSessionMessageDisabledBanner": "会話間メッセージはオフです。入力欄の @@ 会話メンションは使用できません。",
   "crossSessionMessageResume": "再度オンにする",
-  "crossSessionMessageUpdateFailed": "会話間メッセージ設定の更新に失敗しました"
+  "crossSessionMessageUpdateFailed": "会話間メッセージ設定の更新に失敗しました",
+  "generation": {
+    "title": "生成の詳細設定",
+    "help": "指定した値だけを送信します。OpenAI Chat Completionsと各項目に対応するAPIが必要です。新規または再起動したチャットに反映され、チャット側の推論設定より優先されます。",
+    "unset": "未指定（上書きしない）",
+    "on": "ON",
+    "off": "OFF",
+    "temperature": "Temperature",
+    "top_p": "Top P",
+    "top_k": "Top K",
+    "presence_penalty": "繰り返し抑制（Presence Penalty）",
+    "effort": "推論量（APIが対応する値を選択）",
+    "enable_thinking": "推論モード",
+    "clear_thinking": "過去の推論履歴を除去",
+    "location": "推論モードの指定形式",
+    "template": "追加のチャットテンプレート設定（JSONオブジェクト）",
+    "wire": {
+      "chat_template": "chat_template_kwargs.enable_thinking",
+      "top_level": "enable_thinking",
+      "thinking_object": "thinking.type"
+    },
+    "level": {
+      "none": "none",
+      "minimal": "minimal",
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "xhigh": "xhigh",
+      "max": "max"
+    },
+    "errors": {
+      "invalidNumber": "数値の範囲を確認してください。Top Kは0以上の整数です。",
+      "invalidJson": "テンプレート設定には正しいJSONオブジェクトを入力してください。",
+      "duplicateKeys": "enable_thinkingとclear_thinkingは専用の設定項目を使用してください。",
+      "tooLarge": "テンプレート設定は16 KiB以下にしてください。"
+    }
+  }
 }

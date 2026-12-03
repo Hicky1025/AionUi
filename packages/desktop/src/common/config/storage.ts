@@ -513,7 +513,20 @@ export type ModelOpenAiApiMode = 'chat_completions' | 'responses';
 
 export type ModelImageInputCapability = 'supported' | 'unsupported';
 
+export type ModelGenerationSettings = {
+  temperature?: number;
+  top_p?: number;
+  top_k?: number;
+  presence_penalty?: number;
+  reasoning_effort?: 'none' | 'minimal' | 'low' | 'medium' | 'high' | 'xhigh' | 'max';
+  enable_thinking?: boolean;
+  clear_thinking?: boolean;
+  thinking_location?: 'chat_template' | 'top_level' | 'thinking_object';
+  chat_template_kwargs?: Record<string, unknown>;
+};
+
 export type ModelSettings = {
+  generation?: ModelGenerationSettings;
   image_input?: ModelImageInputCapability;
   openai_api_mode?: ModelOpenAiApiMode;
 };

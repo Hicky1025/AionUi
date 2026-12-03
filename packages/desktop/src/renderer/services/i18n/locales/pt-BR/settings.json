@@ -1417,5 +1417,41 @@
   "crossSessionMessageDesc": "Permite que agentes enviem mensagens para suas outras conversas. Desativar também desliga a menção @@ na caixa de entrada.",
   "crossSessionMessageDisabledBanner": "As mensagens entre conversas estão desativadas, a menção @@ não está disponível.",
   "crossSessionMessageResume": "Ativar novamente",
-  "crossSessionMessageUpdateFailed": "Falha ao atualizar a configuração de mensagens entre conversas"
+  "crossSessionMessageUpdateFailed": "Falha ao atualizar a configuração de mensagens entre conversas",
+  "generation": {
+    "title": "Generation settings",
+    "help": "Only explicitly set values are sent. Requires OpenAI Chat Completions and a server that supports these parameters. Applies to new or restarted chats. Model overrides take precedence over the chat thinking controls.",
+    "unset": "Not specified (no override)",
+    "on": "On",
+    "off": "Off",
+    "temperature": "Temperature",
+    "top_p": "Top P",
+    "top_k": "Top K",
+    "presence_penalty": "Presence penalty",
+    "effort": "Reasoning effort (choose a server-supported value)",
+    "enable_thinking": "Thinking mode",
+    "clear_thinking": "Clear previous thinking",
+    "location": "Thinking parameter format",
+    "template": "Additional chat template options (JSON object)",
+    "wire": {
+      "chat_template": "chat_template_kwargs.enable_thinking",
+      "top_level": "enable_thinking",
+      "thinking_object": "thinking.type"
+    },
+    "level": {
+      "none": "none",
+      "minimal": "minimal",
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "xhigh": "xhigh",
+      "max": "max"
+    },
+    "errors": {
+      "invalidNumber": "Check the numeric ranges. Top K must be a non-negative integer.",
+      "invalidJson": "Template options must be a valid JSON object.",
+      "duplicateKeys": "Use the dedicated controls for enable_thinking and clear_thinking.",
+      "tooLarge": "Template options must not exceed 16 KiB."
+    }
+  }
 }

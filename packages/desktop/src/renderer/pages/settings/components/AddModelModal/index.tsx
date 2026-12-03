@@ -1,3 +1,6 @@
+import GenerationSettings from './GenerationSettings';
+import { parseGenerationSettings } from './parseGeneration';
+import type { ModelGenerationSettings } from '@/common/config/storage';
 import type { IProvider } from '@/common/config/storage';
 import {
   type ModelImageInputChoice,
@@ -25,11 +28,18 @@ const AddModelModal = ModalHOC<{ data?: IProvider; model?: string; onSubmit: (mo
     const [modelProtocol, setModelProtocol] = useState<string>('openai');
     const [imageInput, setImageInput] = useState<ModelImageInputChoice>('auto');
     const [openAiApiMode, setOpenAiApiMode] = useState<ModelOpenAiApiModeChoice>('auto');
+    const [generation, setGeneration] = useState<ModelGenerationSettings>({});
+    const [templateText, setTemplateText] = useState('');
     const isNewApi = isNewApiPlatform(data?.platform ?? '');
     const isEditing = Boolean(editingModel);
     const { data: modelList, isLoading } = useModeModeList(data?.platform, data?.base_url, data?.api_key);
     const existingModels = data?.models || [];
     const showOpenAiApiMode = supportsOpenAiApiMode(data?.platform ?? '', modelProtocol);
+    const generationEnabled = showOpenAiApiMode && openAiApiMode !== 'responses';
+    const parsedGeneration = useMemo(
+      () => parseGenerationSettings(generationEnabled ? generation : {}, generationEnabled ? templateText : ''),
+      [generationEnabled, generation, templateText]
+    );
     const optionsList = useMemo(() => {
       // 处理新的数据格式，可能包含 fix_base_url
       const fetchedModels = Array.isArray(modelList) ? modelList : modelList?.models || [];
@@ -45,12 +55,18 @@ const AddModelModal = ModalHOC<{ data?: IProvider; model?: string; onSubmit: (mo
       setModels([]);
       const settings = editingModel ? data?.model_settings?.[editingModel] : undefined;
       setImageInput(settings?.image_input ?? 'auto');
+      setGeneration(settings?.generation ?? {});
+      setTemplateText(
+        settings?.generation?.chat_template_kwargs
+          ? JSON.stringify(settings.generation.chat_template_kwargs, null, 2)
+          : ''
+      );
       setOpenAiApiMode(settings?.openai_api_mode ?? 'auto');
       setModelProtocol(editingModel ? (data?.model_protocols?.[editingModel] ?? 'openai') : 'openai');
     }, [data, editingModel, modalProps.visible]);
 
     const handleConfirm = useCallback(() => {
-      if (!data || (!editingModel && !models.length)) return;
+      if (!data || (!editingModel && !models.length) || parsedGeneration.error) return;
       const targetModels = editingModel ? [editingModel] : models;
       const updatedData: IProvider = {
         ...data,
@@ -59,7 +75,12 @@ const AddModelModal = ModalHOC<{ data?: IProvider; model?: string; onSubmit: (mo
           data.model_settings,
           targetModels,
           imageInput,
-          showOpenAiApiMode ? openAiApiMode : 'auto'
+          showOpenAiApiMode
+            ? parsedGeneration.value && openAiApiMode !== 'responses'
+              ? 'chat_completions'
+              : openAiApiMode
+            : 'auto',
+          showOpenAiApiMode && openAiApiMode !== 'responses' ? parsedGeneration.value : null
         ),
       };
 
@@ -85,6 +106,7 @@ const AddModelModal = ModalHOC<{ data?: IProvider; model?: string; onSubmit: (mo
       openAiApiMode,
       modalCtrl,
       showOpenAiApiMode,
+      parsedGeneration,
     ]);
 
     return (
@@ -96,7 +118,7 @@ const AddModelModal = ModalHOC<{ data?: IProvider; model?: string; onSubmit: (mo
         onOk={handleConfirm}
         okText={t('common.confirm')}
         cancelText={t('common.cancel')}
-        okButtonProps={{ disabled: !isEditing && !models.length }}
+        okButtonProps={{ disabled: (!isEditing && !models.length) || Boolean(parsedGeneration.error) }}
       >
         <div className='flex flex-col gap-16px'>
           {isEditing ? (
@@ -169,6 +191,16 @@ const AddModelModal = ModalHOC<{ data?: IProvider; model?: string; onSubmit: (mo
               />
               <div className='text-11px text-t-secondary leading-4'>{t('settings.openAiApiModeTip')}</div>
             </div>
+          )}
+
+          {showOpenAiApiMode && openAiApiMode !== 'responses' && (
+            <GenerationSettings
+              value={generation}
+              onChange={setGeneration}
+              templateText={templateText}
+              onTemplateChange={setTemplateText}
+              error={parsedGeneration.error}
+            />
           )}
 
           {!isEditing && models.length > 1 && (

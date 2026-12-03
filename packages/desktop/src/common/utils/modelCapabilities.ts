@@ -76,20 +76,21 @@ export const updateModelSettings = (
   current: Record<string, ModelSettings> | undefined,
   modelIds: string[],
   imageInput: ModelImageInputChoice,
-  openAiApiMode: ModelOpenAiApiModeChoice
+  openAiApiMode: ModelOpenAiApiModeChoice,
+  generation?: ModelSettings['generation'] | null
 ): Record<string, ModelSettings> => {
   const next = { ...current };
 
   for (const modelId of modelIds) {
-    if (imageInput === 'auto' && openAiApiMode === 'auto') {
-      delete next[modelId];
-      continue;
-    }
-
-    const settings: ModelSettings = {};
+    const settings: ModelSettings = { ...current?.[modelId] };
+    delete settings.image_input;
+    delete settings.openai_api_mode;
     if (imageInput !== 'auto') settings.image_input = imageInput;
     if (openAiApiMode !== 'auto') settings.openai_api_mode = openAiApiMode;
-    next[modelId] = settings;
+    if (generation === null) delete settings.generation;
+    else if (generation !== undefined) settings.generation = generation;
+    if (Object.keys(settings).length === 0) delete next[modelId];
+    else next[modelId] = settings;
   }
 
   return next;
