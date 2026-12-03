@@ -524,6 +524,12 @@ function applyDebugAutoUpdateVersionOverride(packageJsonPath) {
   };
 }
 
+function getBuilderConfigPath() {
+  return process.env.AIONUI_CUSTOM_BUILD === '1'
+    ? 'packages/desktop/electron-builder.custom.cjs'
+    : 'packages/desktop/electron-builder.yml';
+}
+
 // Create macOS distributables using electron-builder --prepackaged with .app path.
 // This preserves DMG styling and still emits the zip required by MacUpdater.
 function createMacArtifactsWithPrepackaged(appDir, targetArch) {
@@ -532,7 +538,7 @@ function createMacArtifactsWithPrepackaged(appDir, targetArch) {
   const appPath = path.join(appDir, appName);
 
   execSync(
-    `bunx electron-builder --config packages/desktop/electron-builder.yml --mac dmg zip --${targetArch} --prepackaged "${appPath}" --publish=never`,
+    `bunx electron-builder --config ${getBuilderConfigPath()} --mac dmg zip --${targetArch} --prepackaged "${appPath}" --publish=never`,
     {
       stdio: 'inherit',
       shell: process.platform === 'win32',
@@ -551,6 +557,14 @@ function buildWithDmgRetry(cmd, targetArch) {
     // On non-macOS or if .app doesn't exist, just throw
     const appDir = isMac ? findAppDir(outDir) : null;
     if (!appDir || dmgExists(outDir)) throw error;
+
+    // A signing failure is not a DMG failure. Never turn an invalid app into
+    // a distributable by retrying only the archive step.
+    const appName = fs.readdirSync(appDir).find((file) => file.endsWith('.app'));
+    const verification = spawnSync('codesign', ['--verify', '--deep', '--strict', path.join(appDir, appName)], {
+      encoding: 'utf8',
+    });
+    if (verification.status !== 0) throw error;
 
     // .app exists but no .dmg → DMG creation failed
     console.log('\n🔄 Build failed during DMG creation (.app exists, .dmg missing)');
@@ -864,10 +878,7 @@ try {
     cleanupWindowsPackOutput();
   }
 
-  const builderConfig =
-    process.env.AIONUI_CUSTOM_BUILD === '1'
-      ? 'packages/desktop/electron-builder.custom.json'
-      : 'packages/desktop/electron-builder.yml';
+  const builderConfig = getBuilderConfigPath();
   const builderCommand = `bunx electron-builder --config ${builderConfig} ${builderArgs} ${archFlag} ${nsisInclude} ${publishArg}`;
   try {
     buildWithDmgRetry(builderCommand, targetArch);

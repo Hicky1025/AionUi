@@ -1,3 +1,4 @@
+import { createRequire } from 'module';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getEnvAwareName, isCustomBuild } from '@/common/config/appEnv';
 
@@ -10,6 +11,14 @@ afterEach(() => {
 });
 
 describe('custom app profile isolation', () => {
+  it('replaces inherited protocol registrations in the packaged configuration', () => {
+    const require = createRequire(import.meta.url);
+    const config = require('../../../packages/desktop/electron-builder.custom.cjs');
+    expect(config.protocols).toEqual([{ name: 'AionUi Custom Protocol', schemes: ['aionui-custom'] }]);
+    expect(config.appId).toBe('com.hicky1025.aionui.custom');
+    expect(config.publish).toBeNull();
+  });
+
   it('uses distinct data and config aliases for custom releases', () => {
     vi.stubEnv('AIONUI_CUSTOM_BUILD', '1');
     expect(getEnvAwareName('.aionui')).toBe('.aionui-custom');
