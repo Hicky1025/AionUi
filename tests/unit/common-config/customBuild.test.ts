@@ -1,16 +1,53 @@
 import { createRequire } from 'module';
+import { mkdtempSync, readlinkSync, rmSync, symlinkSync } from 'fs';
+import os from 'os';
+import path from 'path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getEnvAwareName, isCustomBuild } from '@/common/config/appEnv';
 
-const state = vi.hoisted(() => ({ packaged: true }));
+const state = vi.hoisted(() => ({ packaged: true, home: '', data: '' }));
 vi.mock('@/common', () => ({ ipcBridge: {} }));
-vi.mock('@/common/platform', () => ({ getPlatformServices: () => ({ paths: { isPackaged: () => state.packaged } }) }));
+vi.mock('@/common/platform', () => ({
+  getPlatformServices: () => ({
+    paths: {
+      isPackaged: () => state.packaged,
+      needsCliSafeSymlinks: () => true,
+      getHomeDir: () => state.home,
+      getDataDir: () => state.data,
+    },
+  }),
+}));
 afterEach(() => {
   vi.unstubAllEnvs();
   state.packaged = true;
 });
 
 describe('custom app profile isolation', () => {
+  it.skipIf(process.platform === 'win32')(
+    'never repoints production aliases from an isolated test launch',
+    async () => {
+      const temp = mkdtempSync(path.join(os.tmpdir(), 'aion-alias-test-'));
+      state.home = temp;
+      state.data = path.join(temp, 'test-profile');
+      vi.stubEnv('AIONUI_CUSTOM_BUILD', '1');
+      vi.stubEnv('AIONUI_E2E_TEST', '1');
+      const alias = path.join(temp, '.aionui-custom');
+      const configAlias = path.join(temp, '.aionui-config-custom');
+      symlinkSync('/original-user-data', alias);
+      symlinkSync('/original-user-config', configAlias);
+      try {
+        const { getDataPath, getConfigPath } = await import('@/process/utils/utils');
+        expect(getDataPath()).toBe(path.join(state.data, 'aionui'));
+        expect(getConfigPath()).toBe(path.join(state.data, 'config'));
+        expect([readlinkSync(alias), readlinkSync(configAlias)]).toEqual([
+          '/original-user-data',
+          '/original-user-config',
+        ]);
+      } finally {
+        rmSync(temp, { recursive: true, force: true });
+      }
+    }
+  );
   it('replaces inherited protocol registrations in the packaged configuration', () => {
     const require = createRequire(import.meta.url);
     const config = require('../../../packages/desktop/electron-builder.custom.cjs');
