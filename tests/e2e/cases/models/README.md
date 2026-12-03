@@ -29,3 +29,19 @@ persistence, isolation from another model's budget, absence of context fields
 in the actual model request, and the effective window reported by `/context`.
 The existing generation-settings request assertions also run. No real API key
 or hosted inference is used.
+
+## GenAI web-search skill (opt-in live test)
+
+`genai-search-live.cjs` uses the existing GLM provider in the Custom profile and
+makes two real searches of public OpenAI documentation. It requires explicit
+opt-in and Node.js with `node:sqlite`:
+
+```sh
+AIONUI_GENAI_LIVE_TEST=1 node tests/e2e/cases/models/genai-search-live.cjs
+```
+
+The credential is copied in memory into an isolated temporary app profile,
+never printed, and the profile is removed after the test. Only `WebSearch`
+confirmation requests are approved. The test verifies citations in GLM's answer,
+search availability after runtime restart, and that the normal profile aliases
+are not modified. It does not change the user's provider or conversations.
