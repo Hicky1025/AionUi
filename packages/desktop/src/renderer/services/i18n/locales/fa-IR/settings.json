@@ -1450,5 +1450,10 @@
       "duplicateKeys": "Use the dedicated controls for enable_thinking and clear_thinking.",
       "tooLarge": "Template options must not exceed 16 KiB."
     }
+  },
+  "contextLimit": {
+    "label": "سقف زمینه (توکن)",
+    "help": "بودجه محلی برای فشرده‌سازی تاریخچه و بررسی محدودیت. به GenAI یا APIهای دیگر ارسال نمی‌شود و سقف سرور را تغییر نمی‌دهد. از سقف ارائه‌دهنده فراتر نروید. خالی یعنی مقدار پیش‌فرض. در گفتگوی جدید یا پس از راه‌اندازی مجدد محیط اجرا اعمال می‌شود.",
+    "invalid": "یک عدد صحیح از ۱ تا ۴٬۲۹۴٬۹۶۷٬۲۹۵ وارد کنید."
   }
 }

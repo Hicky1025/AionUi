@@ -1453,5 +1453,10 @@
       "duplicateKeys": "Use the dedicated controls for enable_thinking and clear_thinking.",
       "tooLarge": "Template options must not exceed 16 KiB."
     }
+  },
+  "contextLimit": {
+    "label": "Limite de contexto (tokens)",
+    "help": "Limite local para compactar o histórico e verificar o tamanho. Não é enviado ao GenAI ou a outras APIs e não altera limites do servidor. Respeite o limite do provedor. Vazio = padrão. Aplicado em novas conversas ou após reiniciar o runtime.",
+    "invalid": "Insira um inteiro de 1 a 4.294.967.295."
   }
 }

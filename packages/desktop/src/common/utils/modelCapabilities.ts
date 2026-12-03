@@ -77,7 +77,8 @@ export const updateModelSettings = (
   modelIds: string[],
   imageInput: ModelImageInputChoice,
   openAiApiMode: ModelOpenAiApiModeChoice,
-  generation?: ModelSettings['generation'] | null
+  generation?: ModelSettings['generation'] | null,
+  contextLimit?: number | null
 ): Record<string, ModelSettings> => {
   const next = { ...current };
 
@@ -89,6 +90,8 @@ export const updateModelSettings = (
     if (openAiApiMode !== 'auto') settings.openai_api_mode = openAiApiMode;
     if (generation === null) delete settings.generation;
     else if (generation !== undefined) settings.generation = generation;
+    if (contextLimit === null) delete settings.context_limit;
+    else if (contextLimit !== undefined) settings.context_limit = contextLimit;
     if (Object.keys(settings).length === 0) delete next[modelId];
     else next[modelId] = settings;
   }

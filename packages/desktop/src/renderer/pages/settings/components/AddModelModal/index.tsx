@@ -10,7 +10,7 @@ import {
 } from '@/common/utils/modelCapabilities';
 import ModalHOC from '@/renderer/utils/ui/ModalHOC';
 import AionModal from '@/renderer/components/base/AionModal';
-import { Select } from '@arco-design/web-react';
+import { Alert, InputNumber, Select } from '@arco-design/web-react';
 import { PreviewOpen } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -30,6 +30,9 @@ const AddModelModal = ModalHOC<{ data?: IProvider; model?: string; onSubmit: (mo
     const [openAiApiMode, setOpenAiApiMode] = useState<ModelOpenAiApiModeChoice>('auto');
     const [generation, setGeneration] = useState<ModelGenerationSettings>({});
     const [templateText, setTemplateText] = useState('');
+    const [contextLimit, setContextLimit] = useState<number | undefined>();
+    const invalidContextLimit =
+      contextLimit !== undefined && (!Number.isInteger(contextLimit) || contextLimit < 1 || contextLimit > 4294967295);
     const isNewApi = isNewApiPlatform(data?.platform ?? '');
     const isEditing = Boolean(editingModel);
     const { data: modelList, isLoading } = useModeModeList(data?.platform, data?.base_url, data?.api_key);
@@ -55,6 +58,7 @@ const AddModelModal = ModalHOC<{ data?: IProvider; model?: string; onSubmit: (mo
       setModels([]);
       const settings = editingModel ? data?.model_settings?.[editingModel] : undefined;
       setImageInput(settings?.image_input ?? 'auto');
+      setContextLimit(settings?.context_limit);
       setGeneration(settings?.generation ?? {});
       setTemplateText(
         settings?.generation?.chat_template_kwargs
@@ -66,7 +70,7 @@ const AddModelModal = ModalHOC<{ data?: IProvider; model?: string; onSubmit: (mo
     }, [data, editingModel, modalProps.visible]);
 
     const handleConfirm = useCallback(() => {
-      if (!data || (!editingModel && !models.length) || parsedGeneration.error) return;
+      if (!data || (!editingModel && !models.length) || parsedGeneration.error || invalidContextLimit) return;
       const targetModels = editingModel ? [editingModel] : models;
       const updatedData: IProvider = {
         ...data,
@@ -80,7 +84,8 @@ const AddModelModal = ModalHOC<{ data?: IProvider; model?: string; onSubmit: (mo
               ? 'chat_completions'
               : openAiApiMode
             : 'auto',
-          showOpenAiApiMode && openAiApiMode !== 'responses' ? parsedGeneration.value : null
+          showOpenAiApiMode && openAiApiMode !== 'responses' ? parsedGeneration.value : null,
+          contextLimit ?? null
         ),
       };
 
@@ -107,6 +112,8 @@ const AddModelModal = ModalHOC<{ data?: IProvider; model?: string; onSubmit: (mo
       modalCtrl,
       showOpenAiApiMode,
       parsedGeneration,
+      contextLimit,
+      invalidContextLimit,
     ]);
 
     return (
@@ -118,7 +125,9 @@ const AddModelModal = ModalHOC<{ data?: IProvider; model?: string; onSubmit: (mo
         onOk={handleConfirm}
         okText={t('common.confirm')}
         cancelText={t('common.cancel')}
-        okButtonProps={{ disabled: (!isEditing && !models.length) || Boolean(parsedGeneration.error) }}
+        okButtonProps={{
+          disabled: (!isEditing && !models.length) || Boolean(parsedGeneration.error) || invalidContextLimit,
+        }}
       >
         <div className='flex flex-col gap-16px'>
           {isEditing ? (
@@ -145,6 +154,21 @@ const AddModelModal = ModalHOC<{ data?: IProvider; model?: string; onSubmit: (mo
               />
             </div>
           )}
+
+          <div className='space-y-8px'>
+            <div>{t('settings.contextLimit.label')}</div>
+            <InputNumber
+              aria-label={t('settings.contextLimit.label')}
+              value={contextLimit}
+              min={1}
+              max={4294967295}
+              precision={0}
+              placeholder={t('settings.generation.unset')}
+              onChange={(value) => setContextLimit(typeof value === 'number' ? value : undefined)}
+            />
+            <div className='text-12px text-t-secondary'>{t('settings.contextLimit.help')}</div>
+            {invalidContextLimit && <Alert type='error' content={t('settings.contextLimit.invalid')} />}
+          </div>
 
           {/* New API 协议选择 / New API Protocol Selection */}
           {isNewApi && (

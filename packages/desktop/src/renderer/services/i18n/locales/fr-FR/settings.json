@@ -1450,5 +1450,10 @@
       "duplicateKeys": "Use the dedicated controls for enable_thinking and clear_thinking.",
       "tooLarge": "Template options must not exceed 16 KiB."
     }
+  },
+  "contextLimit": {
+    "label": "Limite de contexte (tokens)",
+    "help": "Budget local pour la compression de l’historique et le contrôle des limites. Non envoyé aux API GenAI ou autres, sans modifier leurs limites. Respectez la limite du fournisseur. Vide = valeur par défaut. Applicable aux nouveaux chats ou après redémarrage du moteur.",
+    "invalid": "Saisissez un entier de 1 à 4 294 967 295."
   }
 }

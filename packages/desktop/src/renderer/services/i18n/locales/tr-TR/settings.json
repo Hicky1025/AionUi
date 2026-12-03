@@ -1450,5 +1450,10 @@
       "duplicateKeys": "Use the dedicated controls for enable_thinking and clear_thinking.",
       "tooLarge": "Template options must not exceed 16 KiB."
     }
+  },
+  "contextLimit": {
+    "label": "Bağlam sınırı (token)",
+    "help": "Geçmiş sıkıştırma ve sınır denetimi için yerel bütçe. GenAI veya diğer API’lere gönderilmez; sunucu sınırını değiştirmez. Sağlayıcı sınırını aşmayın. Boş bırakılırsa varsayılan kullanılır. Yeni sohbetlerde veya çalışma ortamı yeniden başlatılınca uygulanır.",
+    "invalid": "1 ile 4.294.967.295 arasında bir tam sayı girin."
   }
 }

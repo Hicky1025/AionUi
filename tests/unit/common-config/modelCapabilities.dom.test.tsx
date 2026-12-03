@@ -43,16 +43,18 @@ vi.mock('@/renderer/components/base/AionModal', () => ({
     children,
     onOk,
     okText,
+    okButtonProps,
   }: {
     visible: boolean;
     children: React.ReactNode;
     onOk?: () => void;
     okText?: React.ReactNode;
+    okButtonProps?: { disabled?: boolean };
   }) =>
     visible ? (
       <div role='dialog'>
         {children}
-        <button type='button' onClick={onOk}>
+        <button type='button' onClick={onOk} disabled={okButtonProps?.disabled}>
           {okText}
         </button>
       </div>
@@ -376,6 +378,58 @@ describe('model capability selectors', () => {
 
   afterEach(() => {
     cleanup();
+  });
+
+  it('saves a local context limit independently of generation API support', () => {
+    render(
+      <AddModelModal
+        data={provider({ platform: 'anthropic', model_settings: { other: { context_limit: 32768 } } })}
+        model='gpt-4o'
+        modalProps={{ visible: true }}
+        modalCtrl={{ close: mocks.close }}
+        onSubmit={mocks.onSubmit}
+      />
+    );
+    fireEvent.change(screen.getByLabelText('settings.contextLimit.label'), { target: { value: '131072' } });
+    fireEvent.click(screen.getByRole('button', { name: 'common.confirm' }));
+    expect(mocks.onSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({
+        model_settings: { other: { context_limit: 32768 }, 'gpt-4o': { context_limit: 131072 } },
+      })
+    );
+  });
+
+  it('clears only the selected model context limit', () => {
+    render(
+      <AddModelModal
+        data={provider({ model_settings: { 'gpt-4o': { context_limit: 65536 }, other: { context_limit: 32768 } } })}
+        model='gpt-4o'
+        modalProps={{ visible: true }}
+        modalCtrl={{ close: mocks.close }}
+        onSubmit={mocks.onSubmit}
+      />
+    );
+    const input = screen.getByLabelText('settings.contextLimit.label');
+    expect(input).toHaveValue('65536');
+    fireEvent.change(input, { target: { value: '' } });
+    fireEvent.click(screen.getByRole('button', { name: 'common.confirm' }));
+    expect(mocks.onSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({ model_settings: { other: { context_limit: 32768 } } })
+    );
+  });
+
+  it.each([0, -1, 1.5, 4294967296])('rejects invalid stored context limit %s', (value) => {
+    render(
+      <AddModelModal
+        data={provider({ model_settings: { 'gpt-4o': { context_limit: value } } })}
+        model='gpt-4o'
+        modalProps={{ visible: true }}
+        modalCtrl={{ close: mocks.close }}
+        onSubmit={mocks.onSubmit}
+      />
+    );
+    expect(screen.getByRole('button', { name: 'common.confirm' })).toBeDisabled();
+    expect(mocks.onSubmit).not.toHaveBeenCalled();
   });
 
   it('saves explicit zero and false generation settings without changing another model', async () => {

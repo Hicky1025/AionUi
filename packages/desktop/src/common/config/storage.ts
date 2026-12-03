@@ -526,6 +526,8 @@ export type ModelGenerationSettings = {
 };
 
 export type ModelSettings = {
+  /** Local context budget in tokens; not a provider API parameter. */
+  context_limit?: number;
   generation?: ModelGenerationSettings;
   image_input?: ModelImageInputCapability;
   openai_api_mode?: ModelOpenAiApiMode;

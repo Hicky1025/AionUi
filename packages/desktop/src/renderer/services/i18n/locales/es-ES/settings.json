@@ -1450,5 +1450,10 @@
       "duplicateKeys": "Use the dedicated controls for enable_thinking and clear_thinking.",
       "tooLarge": "Template options must not exceed 16 KiB."
     }
+  },
+  "contextLimit": {
+    "label": "Límite de contexto (tokens)",
+    "help": "Presupuesto local para comprimir el historial y comprobar límites. No se envía a GenAI ni a otras API y no cambia sus límites. Respeta el límite del proveedor. Vacío = valor predeterminado. Se aplica en chats nuevos o tras reiniciar el motor.",
+    "invalid": "Introduce un entero entre 1 y 4.294.967.295."
   }
 }

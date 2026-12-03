@@ -1452,5 +1452,10 @@
       "duplicateKeys": "Use the dedicated controls for enable_thinking and clear_thinking.",
       "tooLarge": "Template options must not exceed 16 KiB."
     }
+  },
+  "contextLimit": {
+    "label": "컨텍스트 한도(토큰)",
+    "help": "AionUi의 로컬 기록 압축 및 한도 검사에 사용됩니다. GenAI 등의 API로 전송되지 않으며 서버 한도를 변경하지 않습니다. 제공업체 한도 이하로 설정하세요. 비워 두면 기본값을 사용합니다. 새 대화 또는 런타임 재시작 후 적용됩니다.",
+    "invalid": "1부터 4,294,967,295까지의 정수를 입력하세요."
   }
 }

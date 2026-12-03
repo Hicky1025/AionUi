@@ -1464,5 +1464,10 @@
       "duplicateKeys": "Use the dedicated controls for enable_thinking and clear_thinking.",
       "tooLarge": "Template options must not exceed 16 KiB."
     }
+  },
+  "contextLimit": {
+    "label": "Лимит контекста (токены)",
+    "help": "Локальный бюджет сжатия истории и проверки лимита. Не передаётся GenAI и другим API и не меняет лимиты сервера. Не превышайте лимит провайдера. Пусто — значение по умолчанию. Действует для новых бесед или после перезапуска среды.",
+    "invalid": "Введите целое число от 1 до 4 294 967 295."
   }
 }
