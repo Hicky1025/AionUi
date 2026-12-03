@@ -176,7 +176,7 @@ GUI: **設定 → エージェント → CyCloud GLMを追加**。通常のClaud
 - 型: `packages/desktop/src/common/types/platform/acpTypes.ts`、AionCore `crates/aionui-api-types/src/custom_agent.rs`
 - 保存・設定検証: AionCore `crates/aionui-ai-agent/src/services/{custom,claude_cycloud}.rs`
 - 起動: AionCore `src/factory/acp.rs`、`src/session_agent.rs`（上記crate内）
-- 試験: `tests/unit/settings/CycloudProfileEditor.dom.test.tsx`、AionCore `crates/aionui-app/tests/custom_agent_e2e.rs`
+- 試験: `tests/unit/settings/agents/CycloudProfileEditor.dom.test.tsx`、AionCore `crates/aionui-app/tests/custom_agent_e2e.rs`
 - 明示的opt-in実機試験: `AIONUI_GENAI_LIVE_TEST=1 node tests/e2e/cases/models/claude-cycloud-live.cjs`
 
 実機試験ではGUIで新規接続・プロファイルを作成し、キー非表示での再編集、既存Claude設定の維持、実GLMの応答、ランタイム再起動、WebFetchの成功と返却本文に基づく回答を確認した。取得対象は `https://example.com/`。ログイン必須サイトなど一般のすべてのURL取得を保証する試験ではない。WebSearch ONでの実検索はこのプロファイルでは未検証。
