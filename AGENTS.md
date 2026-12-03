@@ -2,6 +2,10 @@
 
 All contributors (human and AI) must follow [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR. ([Chinese version](CONTRIBUTING.zh.md))
 
+## Custom Fork Maintenance
+
+For AionUi Custom / GenAI extension work, read [the extension handoff guide](docs/contributing/custom-extension-handoff.md) first. It records the matching fork revisions, backend/SDK dependencies, isolated build and installation procedure, live-test boundaries, and known limitations. Treat its verification results as a dated baseline, not evidence that later changes pass.
+
 ## Code Conventions
 
 ### File & Directory Structure

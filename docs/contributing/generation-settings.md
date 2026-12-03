@@ -2,6 +2,8 @@
 
 Base: AionUi v2.2.2 (GitHub Latest when this change was started), AionCore v0.2.2, aionrs v0.2.11.
 
+This page records the generation-settings implementation and its initial verification. For the current fork revisions, installed custom app, later context/fork/search features, and current verification results, see the [custom extension handoff](custom-extension-handoff.md).
+
 ## Use
 
 Open Settings → Models → configure a model → Generation settings.
@@ -20,14 +22,17 @@ Additional template JSON is restricted to that object; it cannot overwrite the r
 model, messages, authentication, tools, or streaming settings. The dedicated thinking
 keys cannot be duplicated inside the additional JSON. The limit is 16 KiB.
 
-This does not add server capabilities. CyCloud-specific parameter support has not been
-verified because its documentation returned HTTP 403. No CyCloud API test was run.
+This does not add server capabilities. CyCloud-specific generation-parameter semantics
+have not been fully verified; its documentation returned HTTP 403. Later work tested
+GLM connectivity and GenAI native web search against the real API, which does not
+certify these generation overrides. See the handoff for those separate results.
 The health-check button checks connectivity; it does not certify generation overrides.
 
 ## Build and run the matching backend
 
 The UI alone is insufficient. Keep the three modified repositories side by side:
-`AionUi`, `AionCore`, and `aionrs`. Each uses the `codex/model-generation-settings` branch.
+`AionUi`, `AionCore`, and `aionrs`. The initial work used `codex/model-generation-settings`;
+use the current matching branches and revisions in the handoff for subsequent work.
 The Core fork deliberately uses relative SDK dependencies under `../aionrs` so a normal
 Cargo build uses the matching modified SDK, rather than silently building the upstream release.
 The SDK change is recorded in commit `a41b017`.
@@ -58,7 +63,8 @@ AIONUI_BACKEND_BIN="$(cd ../AionCore && pwd)/target/debug/aioncore" \
 
 The stock distribution packaging still downloads the upstream backend. Do not package
 this fork with that binary: build a complete local backend bundle and supply
-`AIONUI_BACKEND_LOCAL_BUNDLE_DIR` when packaging. This change does not replace the installed app.
+`AIONUI_BACKEND_LOCAL_BUNDLE_DIR` when packaging. Later work installed a separate
+`AionUi Custom.app`; follow the handoff's staging and replacement procedure to update it.
 
 ## Verification
 

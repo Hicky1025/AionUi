@@ -1,5 +1,7 @@
 # Development Guide
 
+For this fork's **AionUi Custom / GenAI** extensions, start with the [custom extension handoff](custom-extension-handoff.md). It documents the three matching repositories and the custom packaging/profile rules; the upstream quick start below does not include those changes.
+
 ## Prerequisites
 
 - **Node.js** 22 or higher
