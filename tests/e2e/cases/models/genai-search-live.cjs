@@ -108,13 +108,17 @@ source.close();
           assert(latest.content.status === 'completed', 'Search tool must complete');
           const raw =
             typeof latest.content.output === 'string' ? latest.content.output : JSON.stringify(latest.content.output);
-          assert(raw.includes('https://'), 'Search must return source URLs');
+          const result = JSON.parse(raw);
+          assert(result.status === 'ok' && result.results?.length > 0, 'Search must return native source results');
           assert(!raw.includes(apiKey), 'Credential must not enter tool output');
           const assistantText = messages
             .filter((m) => m.type === 'text' && m.position === 'left')
             .map((m) => m.content?.content || '')
             .join('\n');
-          assert(assistantText.includes('https://'), 'GLM answer must preserve source URLs');
+          assert(
+            result.results.some((source) => assistantText.includes(source.url)),
+            'GLM answer must cite a URL actually returned by WebSearch'
+          );
           complete = true;
           break;
         }
