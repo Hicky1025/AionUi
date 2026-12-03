@@ -12,9 +12,11 @@ import { CronJobIndicator } from '@/renderer/pages/cron';
 import { resolveConversationLeadingMark } from '@/renderer/pages/conversation/utils/conversationAssistantIdentity';
 import { cleanupSiderTooltips, getSiderTooltipProps } from '@/renderer/utils/ui/siderTooltip';
 import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
-import { Checkbox, Dropdown, Menu, Spin, Tooltip } from '@arco-design/web-react';
+import { Checkbox, Dropdown, Menu, Message, Spin, Tooltip } from '@arco-design/web-react';
+import { copyText } from '@/renderer/utils/ui/clipboard';
 import {
   Attention,
+  Copy,
   EditOne,
   Export,
   FolderClose,
@@ -270,6 +272,13 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
               droplist={
                 <Menu
                   onClickMenuItem={(key) => {
+                    if (key === 'copySessionId') {
+                      void copyText(conversation.id).then(
+                        () => Message.success(t('common.copySuccess')),
+                        () => Message.error(t('common.copyFailed'))
+                      );
+                      return;
+                    }
                     if (key === 'pin') {
                       onTogglePin(conversation);
                       return;
@@ -313,6 +322,12 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
                     <div className='flex items-center gap-8px'>
                       <EditOne theme='outline' size='14' />
                       <span>{t('conversation.history.rename')}</span>
+                    </div>
+                  </Menu.Item>
+                  <Menu.Item key='copySessionId'>
+                    <div className='flex items-center gap-8px'>
+                      <Copy size={14} />
+                      <span>{t('conversation.actions.copySessionId')}</span>
                     </div>
                   </Menu.Item>
                   <Menu.Item key='createCronTask'>

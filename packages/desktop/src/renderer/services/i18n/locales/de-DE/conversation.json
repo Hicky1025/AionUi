@@ -783,5 +783,10 @@
     "progress": "{{completed}}/{{total}}",
     "expand": "Plan ausklappen",
     "collapse": "Plan einklappen"
+  },
+  "actions": {
+    "menu": "Gesprächsaktionen",
+    "copySessionId": "Sitzungs-ID kopieren",
+    "forkLatest": "Vom aktuellen Stand verzweigen"
   }
 }

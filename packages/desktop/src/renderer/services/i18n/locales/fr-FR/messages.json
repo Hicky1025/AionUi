@@ -86,7 +86,9 @@
     "errorParentUnbound": "Cette conversation n'a pas encore de session backend à bifurquer",
     "errorPointUnsupported": "Cet agent ne peut bifurquer qu'à partir du dernier message",
     "errorUnsupported": "Cet agent ne prend pas en charge la bifurcation",
-    "errorGeneric": "Échec de la bifurcation : {{message}}"
+    "errorGeneric": "Échec de la bifurcation : {{message}}",
+    "errorEmpty": "Envoyez un message avant de créer une branche.",
+    "errorRuntime": "La branche a été créée, mais sa session n’a pas pu être chargée. Rouvrez-la pour réessayer."
   },
   "askSubmit": "Envoyer",
   "askDecline": "Ne pas répondre",

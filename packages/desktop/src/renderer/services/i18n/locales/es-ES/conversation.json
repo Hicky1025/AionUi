@@ -783,5 +783,10 @@
     "progress": "{{completed}}/{{total}}",
     "expand": "Expandir plan",
     "collapse": "Contraer plan"
+  },
+  "actions": {
+    "menu": "Acciones de la conversación",
+    "copySessionId": "Copiar ID de sesión",
+    "forkLatest": "Crear rama desde el estado actual"
   }
 }

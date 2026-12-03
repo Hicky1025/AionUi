@@ -375,3 +375,4 @@ const ChatLayout: React.FC<{
 };
 
 export default ChatLayout;
+export { default as ConversationActions } from './ConversationActions';

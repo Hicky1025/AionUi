@@ -782,5 +782,10 @@
     "progress": "{{completed}}/{{total}}",
     "expand": "계획 펼치기",
     "collapse": "계획 접기"
+  },
+  "actions": {
+    "menu": "대화 메뉴",
+    "copySessionId": "세션 ID 복사",
+    "forkLatest": "최신 상태에서 분기"
   }
 }

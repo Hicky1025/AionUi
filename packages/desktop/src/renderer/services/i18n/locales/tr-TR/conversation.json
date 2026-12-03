@@ -784,5 +784,10 @@
     "progress": "{{completed}}/{{total}}",
     "expand": "Planı genişlet",
     "collapse": "Planı daralt"
+  },
+  "actions": {
+    "menu": "Sohbet işlemleri",
+    "copySessionId": "Oturum kimliğini kopyala",
+    "forkLatest": "Son durumdan dallandır"
   }
 }

@@ -25,6 +25,7 @@ vi.mock('@/renderer/pages/conversation/Messages/artifacts', () => ({
 }));
 
 vi.mock('@/renderer/pages/conversation/components/ChatLayout', () => ({
+  ConversationActions: () => null,
   default: ({ children, headerExtra }: { children: React.ReactNode; headerExtra?: React.ReactNode }) => (
     <div>
       {headerExtra}

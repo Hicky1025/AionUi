@@ -86,7 +86,9 @@
     "errorParentUnbound": "Diese Unterhaltung hat noch keine Backend-Sitzung zum Verzweigen",
     "errorPointUnsupported": "Dieser Agent kann nur ab der neuesten Nachricht verzweigen",
     "errorUnsupported": "Dieser Agent unterstützt kein Verzweigen",
-    "errorGeneric": "Verzweigen fehlgeschlagen: {{message}}"
+    "errorGeneric": "Verzweigen fehlgeschlagen: {{message}}",
+    "errorEmpty": "Senden Sie vor dem Verzweigen eine Nachricht.",
+    "errorRuntime": "Der Zweig wurde erstellt, aber die Sitzung konnte nicht geladen werden. Öffnen Sie ihn erneut."
   },
   "askSubmit": "Absenden",
   "askDecline": "Nicht beantworten",

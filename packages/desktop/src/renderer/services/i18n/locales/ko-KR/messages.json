@@ -86,7 +86,9 @@
     "errorParentUnbound": "이 대화에는 아직 분기할 백엔드 세션이 없습니다",
     "errorPointUnsupported": "이 에이전트는 최신 메시지에서만 분기할 수 있습니다",
     "errorUnsupported": "이 에이전트는 분기를 지원하지 않습니다",
-    "errorGeneric": "분기 실패: {{message}}"
+    "errorGeneric": "분기 실패: {{message}}",
+    "errorEmpty": "메시지를 보낸 후 대화를 분기하세요.",
+    "errorRuntime": "분기가 생성되었지만 세션을 불러오지 못했습니다. 다시 열어 재시도하세요."
   },
   "askSubmit": "제출",
   "askDecline": "답변 안 함",

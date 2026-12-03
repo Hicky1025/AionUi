@@ -798,5 +798,10 @@
     "progress": "{{completed}}/{{total}}",
     "expand": "Розгорнути план",
     "collapse": "Згорнути план"
+  },
+  "actions": {
+    "menu": "Дії з розмовою",
+    "copySessionId": "Копіювати ID сесії",
+    "forkLatest": "Створити гілку з поточного стану"
   }
 }

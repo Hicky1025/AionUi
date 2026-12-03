@@ -782,5 +782,10 @@
     "progress": "{{completed}}/{{total}}",
     "expand": "Expand plan",
     "collapse": "Collapse plan"
+  },
+  "actions": {
+    "menu": "Conversation actions",
+    "copySessionId": "Copy session ID",
+    "forkLatest": "Fork from latest"
   }
 }

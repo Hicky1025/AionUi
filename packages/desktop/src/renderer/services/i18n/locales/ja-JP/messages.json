@@ -86,7 +86,9 @@
     "errorParentUnbound": "この会話にはまだ分岐できるバックエンドセッションがありません",
     "errorPointUnsupported": "このエージェントは最新メッセージからのみ分岐できます",
     "errorUnsupported": "このエージェントは分岐をサポートしていません",
-    "errorGeneric": "分岐に失敗しました：{{message}}"
+    "errorGeneric": "分岐に失敗しました：{{message}}",
+    "errorEmpty": "メッセージを送信してから会話を分岐してください。",
+    "errorRuntime": "分岐は作成されましたが、セッションを読み込めませんでした。会話を開き直して再試行してください。"
   },
   "askSubmit": "送信",
   "askDecline": "回答しない",

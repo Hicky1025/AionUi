@@ -86,7 +86,9 @@
     "errorParentUnbound": "此對話尚無可分叉的後端工作階段",
     "errorPointUnsupported": "此智慧代理僅支援從最新訊息分叉",
     "errorUnsupported": "此智慧代理不支援對話分叉",
-    "errorGeneric": "分叉失敗：{{message}}"
+    "errorGeneric": "分叉失敗：{{message}}",
+    "errorEmpty": "請先傳送訊息再分支對話。",
+    "errorRuntime": "分支已建立，但對話載入失敗。請重新開啟分支重試。"
   },
   "askSubmit": "提交",
   "askDecline": "不回答",

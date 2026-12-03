@@ -86,7 +86,9 @@
     "errorParentUnbound": "Esta conversa ainda não tem uma sessão de backend para bifurcar",
     "errorPointUnsupported": "Este agente só pode bifurcar a partir da mensagem mais recente",
     "errorUnsupported": "Este agente não oferece suporte a bifurcação",
-    "errorGeneric": "Falha ao bifurcar: {{message}}"
+    "errorGeneric": "Falha ao bifurcar: {{message}}",
+    "errorEmpty": "Envie uma mensagem antes de ramificar a conversa.",
+    "errorRuntime": "A ramificação foi criada, mas a sessão não pôde ser carregada. Abra-a novamente para tentar de novo."
   },
   "askSubmit": "Enviar",
   "askDecline": "Não responder",

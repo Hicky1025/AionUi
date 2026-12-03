@@ -798,5 +798,10 @@
     "progress": "{{completed}}/{{total}}",
     "expand": "Развернуть план",
     "collapse": "Свернуть план"
+  },
+  "actions": {
+    "menu": "Действия с беседой",
+    "copySessionId": "Копировать ID сессии",
+    "forkLatest": "Ответвить от текущего состояния"
   }
 }

@@ -86,7 +86,9 @@
     "errorParentUnbound": "This conversation has no backend session to fork yet",
     "errorPointUnsupported": "This agent can only fork from the latest message",
     "errorUnsupported": "This agent does not support forking",
-    "errorGeneric": "Fork failed: {{message}}"
+    "errorGeneric": "Fork failed: {{message}}",
+    "errorEmpty": "Send a message before forking this conversation.",
+    "errorRuntime": "The branch was created, but its session could not be loaded. Open it again to retry."
   },
   "askSubmit": "Submit",
   "askDecline": "Dismiss",

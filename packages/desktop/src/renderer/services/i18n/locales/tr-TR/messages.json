@@ -86,7 +86,9 @@
     "errorParentUnbound": "Bu konuşmanın henüz çatallanacak bir arka uç oturumu yok",
     "errorPointUnsupported": "Bu ajan yalnızca en son mesajdan çatallayabilir",
     "errorUnsupported": "Bu ajan çatallamayı desteklemiyor",
-    "errorGeneric": "Çatallama başarısız: {{message}}"
+    "errorGeneric": "Çatallama başarısız: {{message}}",
+    "errorEmpty": "Sohbeti dallandırmadan önce bir mesaj gönderin.",
+    "errorRuntime": "Dal oluşturuldu ancak oturum yüklenemedi. Yeniden denemek için tekrar açın."
   },
   "askSubmit": "Gönder",
   "askDecline": "Yanıtlama",

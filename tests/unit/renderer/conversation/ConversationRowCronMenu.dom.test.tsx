@@ -8,6 +8,10 @@ import type { TChatConversation } from '@/common/config/storage';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
+import { Message } from '@arco-design/web-react';
+import { copyText } from '@/renderer/utils/ui/clipboard';
+
+vi.mock('@/renderer/utils/ui/clipboard', () => ({ copyText: vi.fn() }));
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
@@ -74,6 +78,22 @@ const makeProps = (overrides: Partial<ConversationRowProps> = {}): ConversationR
 });
 
 describe('conversation scheduled-task menu item', () => {
+  it('copies the selected sidebar conversation ID', async () => {
+    vi.mocked(copyText).mockResolvedValueOnce(undefined);
+    vi.spyOn(Message, 'success').mockImplementation(() => undefined);
+    render(<ConversationRow {...makeProps()} />);
+    fireEvent.click(await screen.findByText('conversation.actions.copySessionId'));
+    await waitFor(() => expect(copyText).toHaveBeenCalledWith(conversation.id));
+  });
+
+  it('reports a failed sidebar clipboard write', async () => {
+    vi.mocked(copyText).mockRejectedValueOnce(new Error('clipboard unavailable'));
+    const error = vi.spyOn(Message, 'error').mockImplementation(() => undefined);
+    render(<ConversationRow {...makeProps()} />);
+    fireEvent.click(await screen.findByText('conversation.actions.copySessionId'));
+    await waitFor(() => expect(error).toHaveBeenCalledWith('common.copyFailed'));
+  });
+
   it('renders the Timer action between Rename and Archive and invokes it for the selected row', async () => {
     const onCreateCronTask = vi.fn();
     const onEditStart = vi.fn();

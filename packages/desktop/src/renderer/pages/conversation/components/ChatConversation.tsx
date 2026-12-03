@@ -22,7 +22,7 @@ import { useNavigate } from 'react-router-dom';
 import useSWR from 'swr';
 import { emitter } from '../../../utils/emitter';
 import AcpChat from '../platforms/acp/AcpChat';
-import ChatLayout from './ChatLayout';
+import ChatLayout, { ConversationActions } from './ChatLayout';
 import ChatSlider from './ChatSlider.tsx';
 import AcpModelSelector from '@/renderer/components/agent/AcpModelSelector';
 import AcpRuntimeRestartButton from '@/renderer/components/agent/AcpRuntimeRestartButton';
@@ -217,6 +217,7 @@ const AionrsConversationPanel: React.FC<{ conversation: AionrsConversation; slid
             onSetThoughtLevel={handleThoughtLevelSetOption}
           />
         )}
+        <ConversationActions conversationId={conversation.id} forkCapability={conversation.fork_capability} />
       </div>
     ),
     workspaceEnabled,
@@ -413,6 +414,9 @@ const ChatConversation: React.FC<{
         </div>
       )}
       {modelSelector && <div className='shrink-0'>{modelSelector}</div>}
+      {conversation && (
+        <ConversationActions conversationId={conversation.id} forkCapability={conversation.fork_capability} />
+      )}
       {conversation && conversation.type === 'acp' && !isMobile && !isLegacyReadOnlyConversation && (
         <div className='shrink-0'>
           <AcpRuntimeRestartButton

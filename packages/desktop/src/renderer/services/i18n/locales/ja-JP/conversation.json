@@ -782,5 +782,10 @@
     "progress": "{{completed}}/{{total}}",
     "expand": "プランを展開",
     "collapse": "プランを折りたたむ"
+  },
+  "actions": {
+    "menu": "会話のメニュー",
+    "copySessionId": "セッションIDをコピー",
+    "forkLatest": "最新の状態から分岐"
   }
 }

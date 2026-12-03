@@ -12,7 +12,7 @@ import { useConversationContextSafe } from '@/renderer/hooks/context/Conversatio
 import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import { useLocalFilePreview } from '@/renderer/pages/conversation/Preview/hooks/useLocalFilePreview';
 import { iconColors } from '@/renderer/styles/colors';
-import { Alert, Message, Tooltip } from '@arco-design/web-react';
+import { Alert, Button, Message, Tooltip } from '@arco-design/web-react';
 import { Copy } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useMemo, useState } from 'react';
@@ -216,14 +216,16 @@ const MessageText: React.FC<{
   });
   const forkButton = showForkButton ? (
     <Tooltip content={t('messages.fork.action')}>
-      <div
-        className='p-4px rd-4px cursor-pointer hover:bg-3 transition-colors opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto'
+      <Button
+        type='text'
+        size='mini'
+        className='text-t-secondary'
         onClick={() => void forkConversation(message.msg_id ?? message.id)}
-        style={{ lineHeight: 0 }}
+        icon={<ForkBranchIcon size={16} fill={iconColors.secondary} />}
         data-testid='message-fork-button'
       >
-        <ForkBranchIcon size={16} fill={iconColors.secondary} />
-      </div>
+        {t('messages.fork.action')}
+      </Button>
     </Tooltip>
   ) : null;
 

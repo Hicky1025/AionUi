@@ -782,5 +782,10 @@
     "progress": "{{completed}}/{{total}}",
     "expand": "Développer le plan",
     "collapse": "Réduire le plan"
+  },
+  "actions": {
+    "menu": "Actions de la conversation",
+    "copySessionId": "Copier l’identifiant de session",
+    "forkLatest": "Créer une branche depuis l’état actuel"
   }
 }

@@ -86,7 +86,9 @@
     "errorParentUnbound": "Esta conversación aún no tiene una sesión de backend para bifurcar",
     "errorPointUnsupported": "Este agente solo puede bifurcar desde el último mensaje",
     "errorUnsupported": "Este agente no admite bifurcaciones",
-    "errorGeneric": "Error al bifurcar: {{message}}"
+    "errorGeneric": "Error al bifurcar: {{message}}",
+    "errorEmpty": "Envía un mensaje antes de crear una rama.",
+    "errorRuntime": "La rama se creó, pero no se pudo cargar su sesión. Vuelve a abrirla para reintentarlo."
   },
   "askSubmit": "Enviar",
   "askDecline": "No responder",

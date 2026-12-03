@@ -788,5 +788,10 @@
     "progress": "{{completed}}/{{total}}",
     "expand": "Expandir plano",
     "collapse": "Recolher plano"
+  },
+  "actions": {
+    "menu": "Ações da conversa",
+    "copySessionId": "Copiar ID da sessão",
+    "forkLatest": "Ramificar a partir do estado atual"
   }
 }

@@ -86,7 +86,9 @@
     "errorParentUnbound": "该会话还没有可分叉的后端会话",
     "errorPointUnsupported": "该智能体仅支持从最新消息分叉",
     "errorUnsupported": "该智能体不支持会话分叉",
-    "errorGeneric": "分叉失败：{{message}}"
+    "errorGeneric": "分叉失败：{{message}}",
+    "errorEmpty": "请先发送消息再分支会话。",
+    "errorRuntime": "分支已创建，但会话加载失败。请重新打开分支重试。"
   },
   "askSubmit": "提交",
   "askDecline": "不回答",

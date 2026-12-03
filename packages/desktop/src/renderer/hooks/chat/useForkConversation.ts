@@ -38,10 +38,22 @@ export function useForkConversation(conversationId: string | undefined) {
   const forkingRef = useRef(false);
 
   return useCallback(
-    async (messageId: string) => {
+    async (messageId?: string) => {
       if (!conversationId || forkingRef.current) return;
       forkingRef.current = true;
       try {
+        // Read the persisted tail, not the currently loaded/virtualized page.
+        if (!messageId) {
+          const page = await ipcBridge.database.getConversationMessages.invoke({
+            conversation_id: conversationId,
+            limit: 1,
+          });
+          messageId = page.items.at(-1)?.id;
+          if (!messageId) {
+            Message.info(t('messages.fork.errorEmpty'));
+            return;
+          }
+        }
         const forked = await ipcBridge.conversation.fork.invoke({
           conversation_id: conversationId,
           message_id: messageId,
@@ -53,7 +65,11 @@ export function useForkConversation(conversationId: string | undefined) {
         void navigate(`/conversation/${forked.id}`);
         // Lazy fork + eager surfacing: materialize the backend session now so
         // "parent session gone" style failures show up before the first send.
-        void ipcBridge.conversation.ensureRuntime.invoke({ conversation_id: forked.id }).catch((): void => undefined);
+        try {
+          await ipcBridge.conversation.ensureRuntime.invoke({ conversation_id: forked.id });
+        } catch {
+          Message.error(t('messages.fork.errorRuntime'));
+        }
       } catch (error) {
         console.error('Failed to fork conversation:', error);
         Message.error(getForkErrorMessage(error, t));

@@ -782,5 +782,10 @@
     "progress": "{{completed}}/{{total}}",
     "expand": "展开计划",
     "collapse": "收起计划"
+  },
+  "actions": {
+    "menu": "会话操作",
+    "copySessionId": "复制会话 ID",
+    "forkLatest": "从最新状态分支"
   }
 }
