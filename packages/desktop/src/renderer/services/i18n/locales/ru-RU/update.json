@@ -52,7 +52,8 @@
     "checkReturnedNull": "Проверка обновлений не вернула результат (режим разработки)",
     "missingDownloadId": "Отсутствует ID загрузки",
     "prepareInstallTimeout": "Время подготовки установки истекло. Повторите попытку позже.",
-    "prepareInstallFailed": "Не удалось подготовить установку. Повторите попытку позже."
+    "prepareInstallFailed": "Не удалось подготовить установку. Повторите попытку позже.",
+    "customBuildManual": "AionUi Custom uses manual updates. Install a new custom build to update."
   },
   "releaseNotesLoading": "Получение сведений об обновлении...",
   "releaseNotesFailed": "Не удалось получить сведения.",

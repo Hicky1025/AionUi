@@ -94,6 +94,7 @@ const AboutModalContent: React.FC = () => {
         includePrerelease: getIncludePrerelease(),
         fallbackVersion: __APP_VERSION__,
         checkFailedLabel: t('update.checkFailed'),
+        customBuildLabel: t('update.errors.customBuildManual'),
       });
       if (outcome.kind === 'available') {
         // Only reveal the bottom-right card once an update is confirmed; hand

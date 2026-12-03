@@ -6,8 +6,9 @@
 
 import type { BrowserWindow } from 'electron';
 import { ipcBridge } from '@/common';
+import { isCustomBuild } from '@/common/config/appEnv';
 
-export const PROTOCOL_SCHEME = 'aionui';
+export const PROTOCOL_SCHEME = isCustomBuild() ? 'aionui-custom' : 'aionui';
 
 /**
  * Parse an aionui:// URL into action and params.

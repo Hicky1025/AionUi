@@ -52,7 +52,8 @@
     "checkReturnedNull": "Update-Prüfung hat kein Ergebnis zurückgegeben. Verpackte App oder erzwungene Dev-Update-Konfiguration erforderlich.",
     "missingDownloadId": "Download-ID fehlt",
     "prepareInstallTimeout": "Zeitüberschreitung beim Vorbereiten der Installation. Bitte später erneut versuchen.",
-    "prepareInstallFailed": "Vorbereiten der Installation fehlgeschlagen. Bitte später erneut versuchen."
+    "prepareInstallFailed": "Vorbereiten der Installation fehlgeschlagen. Bitte später erneut versuchen.",
+    "customBuildManual": "AionUi Custom uses manual updates. Install a new custom build to update."
   },
   "releaseNotesLoading": "Update-Details werden abgerufen...",
   "releaseNotesFailed": "Update-Details konnten nicht abgerufen werden.",

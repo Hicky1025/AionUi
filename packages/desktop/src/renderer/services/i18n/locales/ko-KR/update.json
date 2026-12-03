@@ -52,7 +52,8 @@
     "checkReturnedNull": "업데이트 확인 결과가 없습니다. 패키지된 앱 또는 강제 개발 업데이트 설정이 필요합니다.",
     "missingDownloadId": "다운로드 ID가 없습니다",
     "prepareInstallTimeout": "설치 준비 시간이 초과되었습니다. 나중에 다시 시도하세요.",
-    "prepareInstallFailed": "설치 준비에 실패했습니다. 나중에 다시 시도하세요."
+    "prepareInstallFailed": "설치 준비에 실패했습니다. 나중에 다시 시도하세요.",
+    "customBuildManual": "AionUi Custom uses manual updates. Install a new custom build to update."
   },
   "releaseNotesLoading": "업데이트 내용을 가져오는 중",
   "releaseNotesFailed": "가져오지 못했습니다.",

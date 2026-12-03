@@ -10,6 +10,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import os from 'os';
 import { getDevAppName } from '@/common/platform';
+import { isCustomBuild } from '@/common/config/appEnv';
 import { applyGpuRecoveryFlags } from './gpuRecovery';
 
 // ============ E2E test isolation ============
@@ -23,6 +24,13 @@ const e2eUserDataDir = process.env.AIONUI_E2E_TEST === '1' ? process.env.AIONUI_
 if (e2eUserDataDir && e2eUserDataDir.trim() !== '') {
   fs.mkdirSync(e2eUserDataDir, { recursive: true });
   app.setPath('userData', e2eUserDataDir);
+}
+
+// Custom release artifacts must never share the official app's profile.
+if (app.isPackaged && isCustomBuild() && !e2eUserDataDir) {
+  const customName = 'AionUi Custom';
+  app.setName(customName);
+  app.setPath('userData', path.join(path.dirname(app.getPath('userData')), customName));
 }
 
 // ============ Environment Separation ============

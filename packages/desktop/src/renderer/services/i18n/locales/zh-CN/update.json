@@ -52,7 +52,8 @@
     "checkReturnedNull": "更新检查没有返回结果，需要打包应用或强制启用开发更新配置。",
     "missingDownloadId": "缺少下载 ID",
     "prepareInstallTimeout": "准备安装超时，请稍后重试。",
-    "prepareInstallFailed": "准备安装失败，请稍后重试。"
+    "prepareInstallFailed": "准备安装失败，请稍后重试。",
+    "customBuildManual": "AionUi Custom uses manual updates. Install a new custom build to update."
   },
   "releaseNotesLoading": "更新内容获取中",
   "releaseNotesFailed": "获取失败，可",

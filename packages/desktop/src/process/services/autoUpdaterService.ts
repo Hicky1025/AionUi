@@ -25,6 +25,7 @@ import {
   recordAutoUpdateStatus,
 } from './autoUpdateDiagnostics';
 import { buildCdnFeedOptions } from './updateFeed';
+import { isCustomBuild } from '@/common/config/appEnv';
 
 const FORCE_DEV_AUTO_UPDATE_ENV = 'AIONUI_FORCE_DEV_AUTO_UPDATE';
 const DEBUG_AUTO_UPDATE_CURRENT_VERSION_ENV = 'AIONUI_DEBUG_AUTO_UPDATE_CURRENT_VERSION';
@@ -129,7 +130,7 @@ class AutoUpdaterService extends EventEmitter {
 
     // Disable auto-download for manual control
     autoUpdater.autoDownload = false;
-    autoUpdater.autoInstallOnAppQuit = true;
+    autoUpdater.autoInstallOnAppQuit = !isCustomBuild();
     this.configureDevAutoUpdateDebug();
     const cdnFeedOptions = buildCdnFeedOptions();
 
@@ -603,7 +604,14 @@ class AutoUpdaterService extends EventEmitter {
     }
   }
 
+  private async customBuildUpdateError(): Promise<string> {
+    const { default: i18n, i18nReady } = await import('./i18n');
+    await i18nReady;
+    return i18n.t('update.errors.customBuildManual');
+  }
+
   async checkForUpdates(): Promise<{ success: boolean; updateInfo?: UpdateInfo; error?: string }> {
+    if (isCustomBuild()) return { success: false, error: await this.customBuildUpdateError() };
     try {
       if (!this._isInitialized) {
         throw new Error('AutoUpdaterService not initialized');
@@ -789,6 +797,7 @@ class AutoUpdaterService extends EventEmitter {
   }
 
   async downloadUpdate(): Promise<{ success: boolean; error?: string }> {
+    if (isCustomBuild()) return { success: false, error: await this.customBuildUpdateError() };
     if (this._activeDownloadPromise) {
       log.debug('[auto-update] downloadUpdate reused active download');
       return this._activeDownloadPromise;
@@ -842,6 +851,7 @@ class AutoUpdaterService extends EventEmitter {
   }
 
   async quitAndInstall(): Promise<void> {
+    if (isCustomBuild()) throw new Error(await this.customBuildUpdateError());
     await this.waitForNativeInstallReady();
 
     if (this._beforeQuitAndInstallCallback) {
@@ -903,6 +913,7 @@ class AutoUpdaterService extends EventEmitter {
    * Check for updates and notify (for startup)
    */
   async checkForUpdatesAndNotify(): Promise<void> {
+    if (isCustomBuild()) return;
     try {
       // Ensure clean state: prevent stale allowDowngrade=true from prior setAllowPrerelease(true) calls
       autoUpdater.allowDowngrade = false;

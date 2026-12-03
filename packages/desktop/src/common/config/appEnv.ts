@@ -16,7 +16,13 @@ import { getPlatformServices } from '@/common/platform';
  * getEnvAwareName('.aionui-config') // release → '.aionui-config', dev → '.aionui-config-dev'
  * // with AIONUI_MULTI_INSTANCE=1:  dev → '.aionui-dev-2'
  */
+/** Whether this artifact is the isolated, manually updated custom build. */
+export function isCustomBuild(): boolean {
+  return process.env.AIONUI_CUSTOM_BUILD === '1';
+}
+
 export function getEnvAwareName(baseName: string): string {
+  if (isCustomBuild()) baseName = `${baseName}-custom`;
   if (getPlatformServices().paths.isPackaged() === true) return baseName;
   const suffix = process.env.AIONUI_MULTI_INSTANCE === '1' ? '-dev-2' : '-dev';
   return `${baseName}${suffix}`;

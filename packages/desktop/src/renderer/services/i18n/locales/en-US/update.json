@@ -52,7 +52,8 @@
     "checkReturnedNull": "Update check returned no result. Packaged app or forced dev update config is required.",
     "missingDownloadId": "Missing download ID",
     "prepareInstallTimeout": "Preparing installation timed out. Please try again later.",
-    "prepareInstallFailed": "Preparing installation failed. Please try again later."
+    "prepareInstallFailed": "Preparing installation failed. Please try again later.",
+    "customBuildManual": "AionUi Custom uses manual updates. Install a new custom build to update."
   },
   "releaseNotesLoading": "Fetching update details...",
   "releaseNotesFailed": "Failed to fetch update details.",

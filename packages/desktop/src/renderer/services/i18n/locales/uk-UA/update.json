@@ -52,7 +52,8 @@
     "checkReturnedNull": "Перевірка оновлень не повернула результат. Потрібен запакований застосунок або примусова конфігурація оновлення для розробки.",
     "missingDownloadId": "Відсутній ID завантаження",
     "prepareInstallTimeout": "Час підготовки встановлення вичерпано. Спробуйте ще раз пізніше.",
-    "prepareInstallFailed": "Не вдалося підготувати встановлення. Спробуйте ще раз пізніше."
+    "prepareInstallFailed": "Не вдалося підготувати встановлення. Спробуйте ще раз пізніше.",
+    "customBuildManual": "AionUi Custom uses manual updates. Install a new custom build to update."
   },
   "releaseNotesLoading": "Отримання відомостей про оновлення...",
   "releaseNotesFailed": "Не вдалося отримати відомості.",

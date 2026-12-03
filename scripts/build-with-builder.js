@@ -188,6 +188,7 @@ function walkFiles(dir, acc = []) {
 
 function computeSourceHash() {
   const hash = crypto.createHash('md5');
+  hash.update(`custom-build:${process.env.AIONUI_CUSTOM_BUILD ?? ''}`);
   const rootDir = path.resolve(__dirname, '..');
   const filesToHash = [
     'package.json',
@@ -863,7 +864,11 @@ try {
     cleanupWindowsPackOutput();
   }
 
-  const builderCommand = `bunx electron-builder --config packages/desktop/electron-builder.yml ${builderArgs} ${archFlag} ${nsisInclude} ${publishArg}`;
+  const builderConfig =
+    process.env.AIONUI_CUSTOM_BUILD === '1'
+      ? 'packages/desktop/electron-builder.custom.json'
+      : 'packages/desktop/electron-builder.yml';
+  const builderCommand = `bunx electron-builder --config ${builderConfig} ${builderArgs} ${archFlag} ${nsisInclude} ${publishArg}`;
   try {
     buildWithDmgRetry(builderCommand, targetArch);
   } catch (error) {

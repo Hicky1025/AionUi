@@ -103,3 +103,13 @@ The first AionCore workspace invocation reached the documentation-test phase but
 with E0463 while resolving compiled libraries. Documentation tests were therefore rerun
 separately after the dependency graph was finalized; this is not represented as a clean
 exit from that original combined command.
+
+## Side-by-side macOS build
+
+Set `AIONUI_CUSTOM_BUILD=1` when running `node scripts/build-with-builder.js arm64 --mac`.
+Supply a complete modified backend bundle via `AIONUI_BACKEND_LOCAL_BUNDLE_DIR`.
+This creates **AionUi Custom.app**, bundle ID `com.hicky1025.aionui.custom`, with its own
+Application Support directory and `~/.aionui-custom` / `~/.aionui-config-custom` aliases.
+Official AionUi/AionPro data is not migrated automatically. Configure providers in the
+custom app. In-app automatic updates are disabled for this artifact; install subsequent
+custom builds manually. The custom bundle registers only the `aionui-custom` URL scheme.

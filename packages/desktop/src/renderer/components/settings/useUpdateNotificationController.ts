@@ -120,6 +120,7 @@ export const useUpdateNotificationController = () => {
       includePrerelease: getIncludePrerelease(),
       fallbackVersion: __APP_VERSION__,
       checkFailedLabel: t('update.checkFailed'),
+      customBuildLabel: t('update.errors.customBuildManual'),
     });
 
     switch (outcome.kind) {

@@ -101,9 +101,31 @@ describe('AutoUpdaterService', () => {
   });
 
   afterEach(() => {
+    vi.unstubAllEnvs();
     vi.clearAllTimers();
     vi.useRealTimers();
     setPlatform(originalPlatform);
+  });
+
+  it('does not replace custom builds with official updates', async () => {
+    vi.stubEnv('AIONUI_CUSTOM_BUILD', '1');
+    const { autoUpdaterService } = await import('@/process/services/autoUpdaterService');
+    autoUpdaterService.initialize();
+    expect(autoUpdaterMock.autoInstallOnAppQuit).toBe(false);
+    expect(await autoUpdaterService.checkForUpdates()).toEqual({
+      success: false,
+      error: 'update.errors.customBuildManual',
+    });
+    expect(await autoUpdaterService.downloadUpdate()).toEqual({
+      success: false,
+      error: 'update.errors.customBuildManual',
+    });
+    await autoUpdaterService.checkForUpdatesAndNotify();
+    await expect(autoUpdaterService.quitAndInstall()).rejects.toThrow('update.errors.customBuildManual');
+    expect(autoUpdaterMock.checkForUpdates).not.toHaveBeenCalled();
+    expect(autoUpdaterMock.downloadUpdate).not.toHaveBeenCalled();
+    expect(autoUpdaterMock.checkForUpdatesAndNotify).not.toHaveBeenCalled();
+    expect(autoUpdaterMock.quitAndInstall).not.toHaveBeenCalled();
   });
 
   it('does not use the stable CDN updater when prerelease manual mode is enabled', async () => {

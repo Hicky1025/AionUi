@@ -151,6 +151,7 @@ export default defineConfig(({ mode }) => {
       },
       define: {
         'process.env.NODE_ENV': JSON.stringify(mode),
+        'process.env.AIONUI_CUSTOM_BUILD': JSON.stringify(process.env.AIONUI_CUSTOM_BUILD ?? ''),
         'process.env.env': JSON.stringify(process.env.env),
         'process.env.SENTRY_DSN': JSON.stringify(process.env.SENTRY_DSN ?? ''),
         // Discontinued-build fork flag (see discontinuedBuild.ts). Only AionUi's
@@ -313,6 +314,7 @@ export default defineConfig(({ mode }) => {
       },
       define: {
         'process.env.NODE_ENV': JSON.stringify(mode),
+        'process.env.AIONUI_CUSTOM_BUILD': JSON.stringify(process.env.AIONUI_CUSTOM_BUILD ?? ''),
         'process.env.env': JSON.stringify(process.env.env),
         'process.env.AIONUI_MULTI_INSTANCE': JSON.stringify(process.env.AIONUI_MULTI_INSTANCE ?? ''),
         'process.env.SENTRY_DSN': JSON.stringify(process.env.SENTRY_DSN ?? ''),

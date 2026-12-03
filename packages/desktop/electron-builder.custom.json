@@ -1,0 +1,17 @@
+{
+  "extends": "./packages/desktop/electron-builder.yml",
+  "appId": "com.hicky1025.aionui.custom",
+  "productName": "AionUi Custom",
+  "executableName": "AionUi Custom",
+  "extraMetadata": {
+    "name": "aionui-custom",
+    "productName": "AionUi Custom"
+  },
+  "protocols": [
+    {
+      "name": "AionUi Custom Protocol",
+      "schemes": ["aionui-custom"]
+    }
+  ],
+  "publish": null
+}

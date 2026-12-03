@@ -58,7 +58,10 @@ export const runUpdateCheck = async (opts: {
   includePrerelease: boolean;
   fallbackVersion: string;
   checkFailedLabel: string;
+  customBuildLabel?: string;
 }): Promise<CheckUpdateOutcome> => {
+  if (process.env.AIONUI_CUSTOM_BUILD === '1')
+    return { kind: 'error', message: opts.customBuildLabel ?? opts.checkFailedLabel };
   try {
     let autoUpdateInfo: { version: string; releaseNotes?: string } | null = null;
     try {

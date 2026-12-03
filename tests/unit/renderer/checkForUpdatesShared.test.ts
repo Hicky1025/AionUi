@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { autoCheck, manualCheck } = vi.hoisted(() => ({ autoCheck: vi.fn(), manualCheck: vi.fn() }));
 
@@ -20,6 +20,15 @@ import { runUpdateCheck } from '@/renderer/components/settings/checkForUpdatesSh
 const opts = { includePrerelease: false, fallbackVersion: '0.0.0', checkFailedLabel: 'failed' };
 
 describe('runUpdateCheck downgrade guard', () => {
+  afterEach(() => vi.unstubAllEnvs());
+  it('never falls back to official release discovery for custom builds', async () => {
+    vi.stubEnv('AIONUI_CUSTOM_BUILD', '1');
+    const outcome = await runUpdateCheck({ ...opts, customBuildLabel: 'manual custom build' });
+    expect(outcome).toEqual({ kind: 'error', message: 'manual custom build' });
+    expect(autoCheck).not.toHaveBeenCalled();
+    expect(manualCheck).not.toHaveBeenCalled();
+  });
+
   beforeEach(() => {
     autoCheck.mockReset();
     manualCheck.mockReset();
