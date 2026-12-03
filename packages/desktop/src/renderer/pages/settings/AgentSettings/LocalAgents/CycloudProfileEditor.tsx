@@ -70,7 +70,7 @@ const CycloudProfileEditor: React.FC<Props> = ({ agent, onSaved, onCancel }) => 
       const body = {
         name: name.trim(),
         command: command.trim(),
-        icon: agent?.icon ?? '☁️',
+        icon: agent?.icon ?? '/api/assets/logos/brand/cycloud.png',
         claude_cycloud: {
           provider_id: id,
           model: model.trim(),

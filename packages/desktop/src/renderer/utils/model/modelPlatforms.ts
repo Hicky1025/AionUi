@@ -320,6 +320,15 @@ export const getProviderLogo = ({
 }): string | null => {
   if (!name && !base_url && !platform) return null;
 
+  if (base_url) {
+    try {
+      if (new URL(base_url).hostname === 'genai.mlplatform.apis.platform.cycloud.jp')
+        return buildLogoAssetUrl('brand/cycloud.png');
+    } catch {
+      // Keep the existing fallback for incomplete URLs while editing.
+    }
+  }
+
   if (platform) {
     const byPlatform = MODEL_PLATFORMS.find((item) => item.platform === platform && item.logo);
     if (byPlatform?.logo) return byPlatform.logo;

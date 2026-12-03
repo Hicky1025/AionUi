@@ -170,6 +170,8 @@ GUI: **設定 → エージェント → CyCloud GLMを追加**。通常のClaud
 - WebSearchは利用者の起動例に合わせて既定OFF。OFFでは `--disallowedTools WebSearch` を渡す。WebFetchはこの指定の対象外。組み込みSDK専用の検索スキルをClaudeへ移植する実装ではない。
 - 設定変更は新しい会話またはランタイム再起動後に適用する。CLIに渡せない既存の生成パラメータを自動転送することはしない。
 
+添付のCyCloudロゴはCoreの `crates/aionui-assets/assets/logos/brand/cycloud.png` に原画像のまま同梱する。プロファイルのiconは `/api/assets/logos/brand/cycloud.png` を使う。生成アシスタントの公開avatarではdata URLが除外されるため、画像本体の直接埋め込みを使わない。既存プロファイルはcustom-agent更新APIで同じiconパスへ変更する。GUIの接続編集画面はCyCloud GenAIホストを判定してこのロゴを表示する。
+
 主なファイル:
 
 - UI: `packages/desktop/src/renderer/pages/settings/AgentSettings/LocalAgents/`

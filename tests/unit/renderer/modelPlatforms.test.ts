@@ -9,7 +9,26 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_PLATFORM_VALUE, MODEL_PLATFORMS } from '@renderer/utils/model/modelPlatforms';
+import { DEFAULT_PLATFORM_VALUE, MODEL_PLATFORMS, getProviderLogo } from '@renderer/utils/model/modelPlatforms';
+const cycloudLogo = '/api/assets/logos/brand/cycloud.png';
+
+describe('CyCloud provider logo', () => {
+  it('uses the supplied logo for the GenAI host before generic platform fallbacks', () => {
+    expect(
+      getProviderLogo({ platform: 'custom', base_url: 'https://genai.mlplatform.apis.platform.cycloud.jp/v1' })
+    ).toBe(cycloudLogo);
+    expect(
+      getProviderLogo({ platform: 'new-api', base_url: 'https://genai.mlplatform.apis.platform.cycloud.jp' })
+    ).toBe(cycloudLogo);
+  });
+
+  it('does not identify unrelated or incomplete URLs as CyCloud', () => {
+    expect(getProviderLogo({ base_url: 'https://genai.mlplatform.apis.platform.cycloud.jp.example.org' })).not.toBe(
+      cycloudLogo
+    );
+    expect(getProviderLogo({ base_url: 'https://' })).toBeNull();
+  });
+});
 
 describe('MODEL_PLATFORMS ordering', () => {
   it('keeps Custom first and pins both Moonshot entries right after it', () => {
