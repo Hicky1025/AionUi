@@ -117,9 +117,9 @@ const server = http.createServer((request, response) => {
     ]);
     await page.getByText('生成の詳細設定', { exact: true }).waitFor({ state: 'hidden' });
     const saved = await page.evaluate(async () => {
-      const r = await fetch(`http://127.0.0.1:${window.__backendPort}/api/providers/custom-smoke`);
+      const r = await fetch(`http://127.0.0.1:${window.__backendPort}/api/providers`);
       const d = await r.json();
-      return d.data.model_settings;
+      return d.data.find((provider) => provider.id === 'custom-smoke').model_settings;
     });
     assert.equal(saved['glm-custom-smoke'].context_limit, 65536);
     assert.equal(saved['qwen-custom-smoke'].context_limit, 32768);
