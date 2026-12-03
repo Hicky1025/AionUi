@@ -1455,5 +1455,19 @@
     "label": "Bağlam sınırı (token)",
     "help": "Geçmiş sıkıştırma ve sınır denetimi için yerel bütçe. GenAI veya diğer API’lere gönderilmez; sunucu sınırını değiştirmez. Sağlayıcı sınırını aşmayın. Boş bırakılırsa varsayılan kullanılır. Yeni sohbetlerde veya çalışma ortamı yeniden başlatılınca uygulanır.",
     "invalid": "1 ile 4.294.967.295 arasında bir tam sayı girin."
+  },
+  "claudeCycloud": {
+    "title": "Claude Code / CyCloud GLM",
+    "add": "Add CyCloud GLM",
+    "description": "Run GLM through Claude Code. Credentials use encrypted model connections. Your regular Claude profile is unchanged. Changes apply to new or restarted conversations.",
+    "connection": "Model connection",
+    "newConnection": "Create a connection",
+    "keyHelp": "Leave blank to keep the selected connection’s key. Entering a key updates that shared connection. Keys are encrypted when saved.",
+    "model": "Served model name",
+    "context": "Auto-compaction window (tokens)",
+    "contextHelp": "Blank uses the Claude Code default. Enter the actual server limit (up to 1048576); this does not increase model capacity.",
+    "webSearch": "Enable Claude Code WebSearch",
+    "invalidContext": "Enter a whole number from 1 to 1048576, or leave blank.",
+    "invalidConnection": "Select an available CyCloud connection, or enter its HTTPS URL and API key."
   }
 }

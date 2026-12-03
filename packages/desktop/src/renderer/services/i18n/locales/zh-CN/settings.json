@@ -1456,5 +1456,19 @@
     "label": "上下文上限（Token）",
     "help": "用于 AionUi 本地历史压缩和上限检查，不发送到 GenAI 等 API，也不改变服务端上限。请勿超过提供商上限。留空使用默认值。新会话或运行时重启后生效。",
     "invalid": "请输入 1 到 4,294,967,295 的整数。"
+  },
+  "claudeCycloud": {
+    "title": "Claude Code / CyCloud GLM",
+    "add": "Add CyCloud GLM",
+    "description": "Run GLM through Claude Code. Credentials use encrypted model connections. Your regular Claude profile is unchanged. Changes apply to new or restarted conversations.",
+    "connection": "Model connection",
+    "newConnection": "Create a connection",
+    "keyHelp": "Leave blank to keep the selected connection’s key. Entering a key updates that shared connection. Keys are encrypted when saved.",
+    "model": "Served model name",
+    "context": "Auto-compaction window (tokens)",
+    "contextHelp": "Blank uses the Claude Code default. Enter the actual server limit (up to 1048576); this does not increase model capacity.",
+    "webSearch": "Enable Claude Code WebSearch",
+    "invalidContext": "Enter a whole number from 1 to 1048576, or leave blank.",
+    "invalidConnection": "Select an available CyCloud connection, or enter its HTTPS URL and API key."
   }
 }

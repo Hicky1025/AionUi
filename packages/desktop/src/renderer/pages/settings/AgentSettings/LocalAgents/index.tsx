@@ -20,17 +20,18 @@ import { Button, Message, Typography } from '@arco-design/web-react';
 import TalkToButlerButton from '@/renderer/components/base/TalkToButlerButton';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import AgentCard from './AgentCard';
+import AgentCard from '../AgentCard';
 import { isDeprecatedRuntimeAgentType } from '@/renderer/utils/model/agentTypeSupportPolicy';
-import InlineAgentEditor, { type CustomAgentDraft } from './InlineAgentEditor';
-import { getBoundAssistants, useAssistantsForAgents } from './BoundAssistants';
-import SettingsPageHeader from '../components/SettingsPageHeader';
+import InlineAgentEditor, { type CustomAgentDraft } from '../InlineAgentEditor';
+import { getBoundAssistants, useAssistantsForAgents } from '../BoundAssistants';
+import SettingsPageHeader from '../../components/SettingsPageHeader';
 import { useNavigate } from 'react-router-dom';
 import {
   filterAgentsByAvailability,
   getAgentAvailabilityFilterStats,
   type AgentAvailabilityFilter,
-} from './agentFilters';
+} from '../agentFilters';
+import CycloudProfileEditor from './CycloudProfileEditor';
 
 const LOCAL_AGENT_SETUP_GUIDE_URL = 'https://github.com/iOfficeAI/AionUi/wiki/ACP-Setup';
 
@@ -59,6 +60,7 @@ const LocalAgents: React.FC = () => {
   const customAgents: ManagedAgent[] = allAgents.filter((a) => a.agent_source === 'custom');
 
   const [editorVisible, setEditorVisible] = useState(false);
+  const [cycloudVisible, setCycloudVisible] = useState(false);
   const [editingAgent, setEditingAgent] = useState<ManagedAgent | null>(null);
 
   const handleSaveCustomAgent = useCallback(
@@ -155,9 +157,15 @@ const LocalAgents: React.FC = () => {
 
   const openAgentConfig = useCallback(
     (agentId: string) => {
-      navigate(`/settings/agent/${agentId}/repair`);
+      const agent = allAgents.find((entry) => entry.id === agentId);
+      if (agent?.agent_source_info?.claude_cycloud) {
+        setEditingAgent(agent);
+        setCycloudVisible(true);
+      } else {
+        navigate(`/settings/agent/${agentId}/repair`);
+      }
     },
-    [navigate]
+    [navigate, allAgents]
   );
 
   // Manual "test connection": runs the live ACP probe (initialize +
@@ -241,6 +249,15 @@ const LocalAgents: React.FC = () => {
               })}
               data-testid='btn-add-custom-agent'
             />
+            <Button
+              data-testid='btn-add-claude-cycloud'
+              onClick={() => {
+                setEditingAgent(null);
+                setCycloudVisible(true);
+              }}
+            >
+              {t('settings.claudeCycloud.add')}
+            </Button>
           </>
         }
         tabs={[
@@ -303,6 +320,25 @@ const LocalAgents: React.FC = () => {
       </div>
 
       <AionModal
+        visible={cycloudVisible}
+        onCancel={() => setCycloudVisible(false)}
+        header={{ title: t('settings.claudeCycloud.title'), showClose: true }}
+        footer={null}
+      >
+        {cycloudVisible && (
+          <CycloudProfileEditor
+            agent={editingAgent}
+            onCancel={() => setCycloudVisible(false)}
+            onSaved={async () => {
+              await refreshCatalog();
+              setCycloudVisible(false);
+              setEditingAgent(null);
+            }}
+          />
+        )}
+      </AionModal>
+
+      <AionModal
         visible={editorVisible}
         onCancel={() => {
           setEditorVisible(false);
@@ -354,7 +390,11 @@ const LocalAgents: React.FC = () => {
               isTesting={testingAgentId === agent.id}
               onEdit={() => {
                 setEditingAgent(agent);
-                setEditorVisible(true);
+                if (agent.agent_source_info?.claude_cycloud) {
+                  setCycloudVisible(true);
+                } else {
+                  setEditorVisible(true);
+                }
               }}
               onDelete={() => void handleDeleteCustomAgent(agent.id)}
               onToggle={(enabled) => void handleToggleCustomAgent(agent.id, enabled)}

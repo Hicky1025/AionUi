@@ -153,6 +153,36 @@ AionUiのGLM会話
 - 実際に確認できた応答は **タイトルとURLのみ**。ページ本文の取得・検証まで成功したとは言わない。
 - 外部のCodex/Claude CLIや、SDKが生成する子エージェントへホスト登録ツールを配布する機能は未実装。子エージェントがツールを持たない場合は親へ制約を報告するようスキルに記載した。
 
+### 3.5 Claude Code / CyCloud GLM専用プロファイル
+
+実装ブランチはUI/Coreとも `codex/claude-cycloud-profile`。Coreの対応コミットは `5c0bdc6`。上の基準表にこの変更を積み上げている。
+
+GUI: **設定 → エージェント → CyCloud GLMを追加**。通常のClaudeとは別のカスタムエージェント・生成アシスタントとして登録する。
+
+- 既存のCyCloudモデル接続を選ぶか、GUIでURLとAPIキーを入力して新規接続を作成する。キーは既存のproviders暗号化保存を利用する。
+- エージェントの `agent_source_info.claude_cycloud` に `provider_id`、`model`、任意の `context_limit`、`disable_web_search` を保存する。キーをagentのenv JSONへ複製しない。
+- APIキー欄は再編集時に空欄とし、空欄保存で既存キーを維持する。選択中の接続に新しいキーを入力した場合、その接続を共有する組み込みモデルにも反映される。
+- 実行時だけプロバイダーを本人のuser IDで取得・復号し、Claude用環境変数へ渡す。HTTPSの既知のCyCloudホスト・既知のAPIパスに限定し、Claude用base URLはルートへ正規化する。
+- backendは `claude`、sourceは `custom`。ACPとして誤ってhandshakeせず、既存のdirect CLI adapterを使用する。接続チェックはCLIの `--version` と接続設定の有効性の確認であり、実際のGenAI応答確認とは区別する。
+- プロファイルのmodelを明示的に優先し、Haiku/Sonnet/Opus/SmallFastのモデル変数も同じ値へ向ける。CC Switchの接続設定はこのプロファイルへ適用しない。
+- `CLAUDE_CONFIG_DIR` はCustomのdata-dir下にuser IDとagent IDから算出した専用ディレクトリを作成する。`--setting-sources project,local` で起動する。通常のClaudeの設定・履歴・認証ファイルを書き換えない。
+- コンテキスト値は `CLAUDE_CODE_AUTO_COMPACT_WINDOW` に設定する。空欄はCLI既定、1〜1048576の整数を受付。サーバー上限を増やす機能ではなく、実値に合わせる。既存の組み込みSDK用 `context_limit` 設定とは実行経路が異なる。
+- WebSearchは利用者の起動例に合わせて既定OFF。OFFでは `--disallowedTools WebSearch` を渡す。WebFetchはこの指定の対象外。組み込みSDK専用の検索スキルをClaudeへ移植する実装ではない。
+- 設定変更は新しい会話またはランタイム再起動後に適用する。CLIに渡せない既存の生成パラメータを自動転送することはしない。
+
+主なファイル:
+
+- UI: `packages/desktop/src/renderer/pages/settings/AgentSettings/LocalAgents/`
+- 型: `packages/desktop/src/common/types/platform/acpTypes.ts`、AionCore `crates/aionui-api-types/src/custom_agent.rs`
+- 保存・設定検証: AionCore `crates/aionui-ai-agent/src/services/{custom,claude_cycloud}.rs`
+- 起動: AionCore `src/factory/acp.rs`、`src/session_agent.rs`（上記crate内）
+- 試験: `tests/unit/settings/CycloudProfileEditor.dom.test.tsx`、AionCore `crates/aionui-app/tests/custom_agent_e2e.rs`
+- 明示的opt-in実機試験: `AIONUI_GENAI_LIVE_TEST=1 node tests/e2e/cases/models/claude-cycloud-live.cjs`
+
+実機試験ではGUIで新規接続・プロファイルを作成し、キー非表示での再編集、既存Claude設定の維持、実GLMの応答、ランタイム再起動、WebFetchの成功と返却本文に基づく回答を確認した。取得対象は `https://example.com/`。ログイン必須サイトなど一般のすべてのURL取得を保証する試験ではない。WebSearch ONでの実検索はこのプロファイルでは未検証。
+
+CLI引数の根拠はインストール済みClaude Code 2.1.318の `--help`。環境変数はCyCloud `docs/features/claude-codex/design-integration.md`（`51aaf2474a9cbe11cfac17cec0929c41e9b23a81`）を参照。CLI更新時は再検証する。
+
 ## 4. Web検索調査で得た重要な知見
 
 ### 「ツールが見つからない」と「サービスに検索機能がない」は別

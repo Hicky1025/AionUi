@@ -1457,5 +1457,19 @@
     "label": "コンテキスト上限（トークン）",
     "help": "AionUi内部の履歴圧縮・上限判定に使います。GenAIなどのAPIには送信せず、サーバーの上限は変更しません。提供元の上限以下を指定してください。空欄は既定値。新しい会話またはランタイム再起動後に反映されます。",
     "invalid": "1〜4,294,967,295の整数を入力してください。"
+  },
+  "claudeCycloud": {
+    "title": "Claude Code / CyCloud GLM",
+    "add": "CyCloud GLMを追加",
+    "description": "Claude Codeを実行役にしてGLMを使用します。認証には暗号化されたモデル接続を使います。通常のClaude設定は変更しません。変更は新規会話・ランタイム再起動後に反映します。",
+    "connection": "モデル接続",
+    "newConnection": "接続を新規作成",
+    "keyHelp": "空欄なら選択した接続のキーを維持します。入力すると、その接続を共有するモデルのキーも更新します。キーは暗号化して保存します。",
+    "model": "提供モデル名",
+    "context": "自動圧縮のコンテキスト上限（トークン）",
+    "contextHelp": "空欄はClaude Codeの既定値です。サーバーの実際の上限を指定してください（最大1048576）。モデルの容量は増えません。",
+    "webSearch": "Claude CodeのWebSearchを有効化",
+    "invalidContext": "1〜1048576の整数を入力するか、空欄にしてください。",
+    "invalidConnection": "利用可能なCyCloud接続を選択するか、HTTPSの接続URLとAPIキーを入力してください。"
   }
 }

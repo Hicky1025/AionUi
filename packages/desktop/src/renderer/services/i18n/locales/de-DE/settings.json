@@ -1455,5 +1455,19 @@
     "label": "Kontextlimit (Tokens)",
     "help": "Lokales Budget für Verlaufskomprimierung und Grenzprüfungen. Wird nicht an GenAI oder andere APIs gesendet und ändert keine Serverlimits. Anbieterlimit nicht überschreiten. Leer = Standard. Gilt für neue Chats oder nach Neustart der Laufzeit.",
     "invalid": "Geben Sie eine ganze Zahl von 1 bis 4.294.967.295 ein."
+  },
+  "claudeCycloud": {
+    "title": "Claude Code / CyCloud GLM",
+    "add": "Add CyCloud GLM",
+    "description": "Run GLM through Claude Code. Credentials use encrypted model connections. Your regular Claude profile is unchanged. Changes apply to new or restarted conversations.",
+    "connection": "Model connection",
+    "newConnection": "Create a connection",
+    "keyHelp": "Leave blank to keep the selected connection’s key. Entering a key updates that shared connection. Keys are encrypted when saved.",
+    "model": "Served model name",
+    "context": "Auto-compaction window (tokens)",
+    "contextHelp": "Blank uses the Claude Code default. Enter the actual server limit (up to 1048576); this does not increase model capacity.",
+    "webSearch": "Enable Claude Code WebSearch",
+    "invalidContext": "Enter a whole number from 1 to 1048576, or leave blank.",
+    "invalidConnection": "Select an available CyCloud connection, or enter its HTTPS URL and API key."
   }
 }

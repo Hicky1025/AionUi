@@ -45,3 +45,7 @@ never printed, and the profile is removed after the test. Only `WebSearch`
 confirmation requests are approved. The test verifies citations in GLM's answer,
 search availability after runtime restart, and that the normal profile aliases
 are not modified. It does not change the user's provider or conversations.
+
+## Claude Code / CyCloud profile
+
+`AIONUI_GENAI_LIVE_TEST=1 node tests/e2e/cases/models/claude-cycloud-live.cjs` explicitly opts into real GenAI calls. It registers credentials through the packaged GUI in an isolated temporary profile, verifies profile editing and regular-Claude isolation, then exercises GLM text generation and a real WebFetch after runtime restart. Only WebFetch permissions are approved. Existing API keys stay in memory and are never printed. The production profile and aliases are preserved.

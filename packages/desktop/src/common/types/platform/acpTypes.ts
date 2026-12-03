@@ -6,6 +6,13 @@
 
 import type { TConversationRuntimeSummary } from '@/common/config/storage';
 
+export type ClaudeCycloudProfile = {
+  provider_id: string;
+  model: string;
+  context_limit?: number;
+  disable_web_search: boolean;
+};
+
 /**
  * Advanced overrides exposed through the JSON panel of the custom agent
  * editor. These map directly onto backend `AgentMetadata` columns that

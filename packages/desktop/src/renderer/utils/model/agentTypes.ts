@@ -6,6 +6,7 @@
 
 import { ipcBridge } from '@/common';
 import type { TFunction } from 'i18next';
+import type { ClaudeCycloudProfile } from '@/common/types/platform/acpTypes';
 
 /**
  * SWR key for the Agent settings management view (`/api/agents/management`).
@@ -41,6 +42,7 @@ export type AgentModeOption = {
 
 /** Source-specific bookkeeping (how to probe, how to upgrade). */
 export type AgentSourceInfo = {
+  claude_cycloud?: ClaudeCycloudProfile;
   binary_name?: string;
   bridge_binary?: string;
   hub_package_id?: string;

@@ -1457,5 +1457,19 @@
     "label": "컨텍스트 한도(토큰)",
     "help": "AionUi의 로컬 기록 압축 및 한도 검사에 사용됩니다. GenAI 등의 API로 전송되지 않으며 서버 한도를 변경하지 않습니다. 제공업체 한도 이하로 설정하세요. 비워 두면 기본값을 사용합니다. 새 대화 또는 런타임 재시작 후 적용됩니다.",
     "invalid": "1부터 4,294,967,295까지의 정수를 입력하세요."
+  },
+  "claudeCycloud": {
+    "title": "Claude Code / CyCloud GLM",
+    "add": "Add CyCloud GLM",
+    "description": "Run GLM through Claude Code. Credentials use encrypted model connections. Your regular Claude profile is unchanged. Changes apply to new or restarted conversations.",
+    "connection": "Model connection",
+    "newConnection": "Create a connection",
+    "keyHelp": "Leave blank to keep the selected connection’s key. Entering a key updates that shared connection. Keys are encrypted when saved.",
+    "model": "Served model name",
+    "context": "Auto-compaction window (tokens)",
+    "contextHelp": "Blank uses the Claude Code default. Enter the actual server limit (up to 1048576); this does not increase model capacity.",
+    "webSearch": "Enable Claude Code WebSearch",
+    "invalidContext": "Enter a whole number from 1 to 1048576, or leave blank.",
+    "invalidConnection": "Select an available CyCloud connection, or enter its HTTPS URL and API key."
   }
 }
