@@ -181,6 +181,18 @@ AionUiのGLM会話
 
 GenAIのドキュメントURLは調査時にHTTP 403だった。取得できなかったことを「機能が存在しない」という根拠にしない。検索の成功は限定した公開クエリによる実API検証の結果であり、生成パラメータ全般の互換性証明ではない。
 
+### Web fetchの追加確認
+
+GenAIの同じGLMに対し、`/v1/messages` のtoolsへ
+`{"type":"web_fetch_20250910","name":"web_fetch","max_uses":1}` を指定して、
+公開URL `https://example.com/` の取得を依頼したところ、HTTP 400と
+`body.tools.0.input_schema` 必須の検証エラーが返った。
+
+確認できたのは、このネイティブWeb fetch形式がそのままでは受理されないこと。
+GenAIの全APIに本文取得手段が存在しないことの証明ではない。現在のCustomが
+登録するのは `WebSearch` のみで、`WebFetch` は未実装。必要なら別の対応形式を
+確認するか、ホスト側のURL取得ツールを別途実装・検証する。
+
 ### aionui-browserの状態
 
 MCP接続・ツール列挙は成功。隔離環境でWebviewに公開ページを表示でき、debugger接続も確認したが、MCPの `list_pages` は `No page selected` で失敗した。**ページ認識の問題は未修正**。今回のWeb検索はこのブラウザ経路に依存しない。
