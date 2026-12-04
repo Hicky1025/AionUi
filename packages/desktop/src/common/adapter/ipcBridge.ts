@@ -1146,6 +1146,7 @@ export const acpConversation = {
       name: string;
       command: string;
       claude_cycloud?: import('@/common/types/platform/acpTypes').ClaudeCycloudProfile;
+      codex_cycloud?: import('@/common/types/platform/acpTypes').CodexCycloudProfile;
       icon?: string;
       args?: string[];
       env?: Array<{ name: string; value: string; description?: string }>;
@@ -1164,6 +1165,7 @@ export const acpConversation = {
       name: string;
       command: string;
       claude_cycloud?: import('@/common/types/platform/acpTypes').ClaudeCycloudProfile;
+      codex_cycloud?: import('@/common/types/platform/acpTypes').CodexCycloudProfile;
       icon?: string;
       args?: string[];
       env?: Array<{ name: string; value: string; description?: string }>;

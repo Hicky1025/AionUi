@@ -1,7 +1,9 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import CycloudProfileEditor from '@/renderer/pages/settings/AgentSettings/LocalAgents/CycloudProfileEditor';
+import CycloudProfileEditor, {
+  cycloudKindOf,
+} from '@/renderer/pages/settings/AgentSettings/LocalAgents/CycloudProfileEditor';
 import {
   parseCycloudContext,
   isCycloudEndpoint,
@@ -96,6 +98,92 @@ describe('CyCloud profile editor', () => {
     expect(api.create).toHaveBeenCalledWith(
       expect.objectContaining({ claude_cycloud: expect.objectContaining({ provider_id: 'new-provider' }) })
     );
+  });
+});
+
+const codexAgent = {
+  id: 'custom-codex-glm',
+  name: 'Codex GLM profile',
+  command: 'codex',
+  backend: 'codex',
+  agent_source_info: {
+    codex_cycloud: {
+      provider_id: 'p',
+      model: 'GLM-5.3-Flash-NVFP4',
+      web_search: true,
+      inherit_codex_login: true,
+    },
+  },
+} as ManagedAgent;
+
+describe('Codex CyCloud profile editor', () => {
+  it('shows Codex-specific settings and keeps the stored credential when the key is blank', async () => {
+    const saved = vi.fn().mockResolvedValue(undefined);
+    render(<CycloudProfileEditor kind='codex' agent={codexAgent} onSaved={saved} onCancel={vi.fn()} />);
+    expect(screen.getByTestId('codex-cycloud-editor')).toBeTruthy();
+    expect(screen.getByTestId('cycloud-inherit-login')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('cycloud-save'));
+    await waitFor(() => expect(saved).toHaveBeenCalledOnce());
+    expect(api.updateProvider).not.toHaveBeenCalled();
+    expect(api.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: 'custom-codex-glm',
+        codex_cycloud: {
+          provider_id: 'p',
+          model: 'GLM-5.3-Flash-NVFP4',
+          context_limit: undefined,
+          web_search: true,
+          inherit_codex_login: true,
+        },
+      })
+    );
+    expect(api.update.mock.calls[0][0]).not.toHaveProperty('claude_cycloud');
+  });
+
+  it('registers a new Codex profile with web search and login inheritance on by default', async () => {
+    api.createProvider.mockResolvedValue({ id: 'new-provider' });
+    render(
+      <CycloudProfileEditor
+        kind='codex'
+        agent={null}
+        onSaved={vi.fn().mockResolvedValue(undefined)}
+        onCancel={vi.fn()}
+      />
+    );
+    fireEvent.change(screen.getByTestId('cycloud-api-key'), { target: { value: 'test-key' } });
+    fireEvent.click(screen.getByTestId('cycloud-save'));
+    await waitFor(() => expect(api.create).toHaveBeenCalledOnce());
+    expect(api.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        command: 'codex',
+        codex_cycloud: expect.objectContaining({
+          provider_id: 'new-provider',
+          web_search: true,
+          inherit_codex_login: true,
+        }),
+      })
+    );
+  });
+
+  it('can turn off login inheritance', async () => {
+    render(
+      <CycloudProfileEditor
+        kind='codex'
+        agent={codexAgent}
+        onSaved={vi.fn().mockResolvedValue(undefined)}
+        onCancel={vi.fn()}
+      />
+    );
+    fireEvent.click(screen.getByTestId('cycloud-inherit-login'));
+    fireEvent.click(screen.getByTestId('cycloud-save'));
+    await waitFor(() => expect(api.update).toHaveBeenCalledOnce());
+    expect(api.update.mock.calls[0][0].codex_cycloud.inherit_codex_login).toBe(false);
+  });
+
+  it('classifies stored profiles by kind', () => {
+    expect(cycloudKindOf(agent)).toBe('claude');
+    expect(cycloudKindOf(codexAgent)).toBe('codex');
+    expect(cycloudKindOf(null)).toBeUndefined();
   });
 });
 

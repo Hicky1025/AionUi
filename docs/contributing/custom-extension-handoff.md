@@ -185,6 +185,34 @@ GUI: **設定 → エージェント → CyCloud GLMを追加**。通常のClaud
 
 CLI引数の根拠はインストール済みClaude Code 2.1.318の `--help`。環境変数はCyCloud `docs/features/claude-codex/design-integration.md`（`51aaf2474a9cbe11cfac17cec0929c41e9b23a81`）を参照。CLI更新時は再検証する。
 
+### 3.6 Codex / CyCloud GLM専用プロファイル
+
+GUI: **設定 → エージェント → Codex CyCloud GLMを追加**。3.5と同じエディタ（`CycloudProfileEditor`、`kind='codex'`）で、通常のCodexとは別のカスタムエージェントとして登録する。実装コミットはCoreが `feat(agents): add Codex CLI profiles for CyCloud GenAI`、UIが `feat(agents): add GUI setup for Codex CLI with CyCloud GLM`。
+
+- `agent_source_info.codex_cycloud` に `provider_id`、`model`、任意の `context_limit`、`web_search`（既定ON）、`inherit_codex_login`（既定ON）を保存する。キーはproviders暗号化保存のみ。agentのenv JSONへ複製しない。
+- backendは `codex`、sourceは `custom`。Claudeと同じくACPではなく、既存のdirect CLI adapter（`codex app-server`）を使う。yoloモードIDは組み込みCodexと同じ `agent-full-access`。
+- 実行時だけプロバイダーを復号し、`CYCLOUD_GENAI_API_KEY` として渡す。HTTPSの既知のCyCloudホスト・APIパスに限定（Claudeプロファイルと同じ許可リスト）。ツール実行シェルへ鍵が見えないよう `shell_environment_policy.exclude` を付ける。
+- 設定はすべて `-c key=value`（`model_provider`、`model`、`model_context_window`、`model_catalog_json`、`web_search`、`model_providers.cycloud`）で渡す。`codex app-server` は `--profile` を受け付けない。`wire_api` は `responses` のみ（Codex 0.172.0でchatは削除済み）。
+- **モデルカタログを生成する**: Core が Custom の data-dir 下 `codex-cycloud/<scope>/models.json` に1モデルのカタログを書き出す。未知のモデルIDだけだと推論強度の選択肢がなく、GUIの思考量セレクタが出ないため。強度は low/medium/high/xhigh/max。OpenAI固有フィールドは含めない。Codexが新しいフィールドを要求したら `codex_cycloud.rs` の `model_catalog` を更新する。
+- `inherit_codex_login=true`（既定）では通常の `CODEX_HOME` を使うため、ChatGPTログイン経由のコネクタ（Google ドライブ、Web閲覧 `search_service.web_run`）が使える。会話履歴も通常のCodexの保存先に入る。OFFでは `data-dir/codex-cycloud/<scope>/home` を `CODEX_HOME` にして分離するが、コネクタは使えない。
+- コンテキスト値は Codex のクライアント側圧縮用。サーバー上限を増やす機能ではない。
+- 設定変更は新しい会話またはランタイム再起動後に適用する。
+
+主なファイル:
+
+- UI: `packages/desktop/src/renderer/pages/settings/AgentSettings/LocalAgents/{CycloudProfileEditor.tsx,index.tsx}`
+- 型: `acpTypes.ts` の `CodexCycloudProfile`、AionCore `crates/aionui-api-types/src/custom_agent.rs`
+- 保存・検証・カタログ・引数: AionCore `crates/aionui-ai-agent/src/services/{custom,codex_cycloud}.rs`
+- 起動: AionCore `src/factory/acp.rs`（env・カタログ生成）、`src/session_agent.rs`（`-c` 引数）
+- 試験: `tests/unit/settings/agents/CycloudProfileEditor.dom.test.tsx`、AionCore `crates/aionui-app/tests/custom_agent_e2e.rs` と `codex_cycloud.rs` のunit test
+
+既知の制約（2026-12-04時点）:
+
+- Codex 0.172.0 と GLM-5.3-Flash-NVFP4 の組み合わせで、Responses API経由の応答・Google ドライブ・Web検索/閲覧を手動構成の `codex-acp` 経由で確認済み。**この専用プロファイル経由の実機確認は未実施**。
+- Codexのサンドボックスはlocalhostを遮断するため、会話内のエージェントがAionUiのhelper（`session send-message`、`config …`）を呼ぶと `transport_unavailable` になる。
+- GLMは連続した呼び出し失敗でループすることがある。ツール失敗の上限は未実装。
+- `web_search="live"` 自体の効果は未分離検証。実際の検索は `search_service.web_run` コネクタ経由で成功した。
+
 ## 4. Web検索調査で得た重要な知見
 
 ### 「ツールが見つからない」と「サービスに検索機能がない」は別

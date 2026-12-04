@@ -31,7 +31,7 @@ import {
   getAgentAvailabilityFilterStats,
   type AgentAvailabilityFilter,
 } from '../agentFilters';
-import CycloudProfileEditor from './CycloudProfileEditor';
+import CycloudProfileEditor, { cycloudKindOf, type CycloudKind } from './CycloudProfileEditor';
 
 const LOCAL_AGENT_SETUP_GUIDE_URL = 'https://github.com/iOfficeAI/AionUi/wiki/ACP-Setup';
 
@@ -61,6 +61,7 @@ const LocalAgents: React.FC = () => {
 
   const [editorVisible, setEditorVisible] = useState(false);
   const [cycloudVisible, setCycloudVisible] = useState(false);
+  const [cycloudKind, setCycloudKind] = useState<CycloudKind>('claude');
   const [editingAgent, setEditingAgent] = useState<ManagedAgent | null>(null);
 
   const handleSaveCustomAgent = useCallback(
@@ -158,8 +159,10 @@ const LocalAgents: React.FC = () => {
   const openAgentConfig = useCallback(
     (agentId: string) => {
       const agent = allAgents.find((entry) => entry.id === agentId);
-      if (agent?.agent_source_info?.claude_cycloud) {
+      const kind = cycloudKindOf(agent);
+      if (agent && kind) {
         setEditingAgent(agent);
+        setCycloudKind(kind);
         setCycloudVisible(true);
       } else {
         navigate(`/settings/agent/${agentId}/repair`);
@@ -253,10 +256,21 @@ const LocalAgents: React.FC = () => {
               data-testid='btn-add-claude-cycloud'
               onClick={() => {
                 setEditingAgent(null);
+                setCycloudKind('claude');
                 setCycloudVisible(true);
               }}
             >
               {t('settings.claudeCycloud.add')}
+            </Button>
+            <Button
+              data-testid='btn-add-codex-cycloud'
+              onClick={() => {
+                setEditingAgent(null);
+                setCycloudKind('codex');
+                setCycloudVisible(true);
+              }}
+            >
+              {t('settings.codexCycloud.add')}
             </Button>
           </>
         }
@@ -322,11 +336,15 @@ const LocalAgents: React.FC = () => {
       <AionModal
         visible={cycloudVisible}
         onCancel={() => setCycloudVisible(false)}
-        header={{ title: t('settings.claudeCycloud.title'), showClose: true }}
+        header={{
+          title: t(cycloudKind === 'codex' ? 'settings.codexCycloud.title' : 'settings.claudeCycloud.title'),
+          showClose: true,
+        }}
         footer={null}
       >
         {cycloudVisible && (
           <CycloudProfileEditor
+            kind={cycloudKind}
             agent={editingAgent}
             onCancel={() => setCycloudVisible(false)}
             onSaved={async () => {
@@ -390,7 +408,9 @@ const LocalAgents: React.FC = () => {
               isTesting={testingAgentId === agent.id}
               onEdit={() => {
                 setEditingAgent(agent);
-                if (agent.agent_source_info?.claude_cycloud) {
+                const kind = cycloudKindOf(agent);
+                if (kind) {
+                  setCycloudKind(kind);
                   setCycloudVisible(true);
                 } else {
                   setEditorVisible(true);

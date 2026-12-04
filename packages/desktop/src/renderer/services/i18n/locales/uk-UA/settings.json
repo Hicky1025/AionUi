@@ -1484,5 +1484,14 @@
     "webSearch": "Enable Claude Code WebSearch",
     "invalidContext": "Enter a whole number from 1 to 1048576, or leave blank.",
     "invalidConnection": "Select an available CyCloud connection, or enter its HTTPS URL and API key."
+  },
+  "codexCycloud": {
+    "title": "Codex / CyCloud GLM",
+    "add": "Add Codex CyCloud GLM",
+    "description": "Run GLM through Codex CLI using the Responses API. Credentials use encrypted model connections. Your regular Codex settings are unchanged. Changes apply to new or restarted conversations.",
+    "contextHelp": "Blank uses 1048576. Enter the actual server limit (up to 1048576); this does not increase model capacity.",
+    "webSearch": "Enable Codex web search",
+    "inheritLogin": "Use my Codex login for connectors",
+    "inheritLoginHelp": "Keeps Google Drive and web browsing connectors available by using your regular Codex home. Turn off to run in a private home without them."
   }
 }

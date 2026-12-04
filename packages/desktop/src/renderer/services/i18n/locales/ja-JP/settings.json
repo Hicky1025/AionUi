@@ -1471,5 +1471,14 @@
     "webSearch": "Claude CodeのWebSearchを有効化",
     "invalidContext": "1〜1048576の整数を入力するか、空欄にしてください。",
     "invalidConnection": "利用可能なCyCloud接続を選択するか、HTTPSの接続URLとAPIキーを入力してください。"
+  },
+  "codexCycloud": {
+    "title": "Codex / CyCloud GLM",
+    "add": "Codex CyCloud GLMを追加",
+    "description": "Codex CLIを実行役にして、Responses API経由でGLMを使用します。認証には暗号化されたモデル接続を使います。通常のCodex設定は変更しません。変更は新規会話・ランタイム再起動後に反映します。",
+    "contextHelp": "空欄は1048576です。サーバーの実際の上限を指定してください（最大1048576）。モデルの容量は増えません。",
+    "webSearch": "Codexのweb検索を有効化",
+    "inheritLogin": "コネクタにCodexのログインを使う",
+    "inheritLoginHelp": "通常のCodex環境を使うため、Google ドライブやWeb閲覧のコネクタを利用できます。オフにすると専用環境で実行し、これらは使えません。"
   }
 }

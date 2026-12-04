@@ -13,6 +13,14 @@ export type ClaudeCycloudProfile = {
   disable_web_search: boolean;
 };
 
+export type CodexCycloudProfile = {
+  provider_id: string;
+  model: string;
+  context_limit?: number;
+  web_search: boolean;
+  inherit_codex_login: boolean;
+};
+
 /**
  * Advanced overrides exposed through the JSON panel of the custom agent
  * editor. These map directly onto backend `AgentMetadata` columns that
